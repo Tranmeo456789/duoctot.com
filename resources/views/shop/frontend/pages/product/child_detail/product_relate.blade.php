@@ -17,7 +17,7 @@
                         <span class="text-info">...</span>
                     </div>
                 </a>
-                <div class="text-center slbuy"><a>Chọn mua</a></div>
+                <div class="text-center slbuy"><a>Liên hệ</a></div>
             </li>
             @endforeach
         </ul>

@@ -73,6 +73,7 @@
                         @endif
                     </div> -->
                     <span class="text-info">Liên hệ</span>
+                    <div class="price-old"></div>
                     @else
                     <span class="text-info">Liên hệ</span>
                     <div class="price-old"></div>

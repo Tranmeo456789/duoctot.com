@@ -1,17 +1,17 @@
 
-<div id="shortcode-119" class="sc119">
+<div class="sc119-wrapper">
     <style>
-        #shortcode-119 {
+        .sc119-wrapper {
             width: 100%;
             font-size: 14px;
             color: #222;
         }
 
-        #shortcode-119 * {
+        .sc119-wrapper * {
             box-sizing: border-box;
         }
 
-        #shortcode-119 .sc119-form {
+        .sc119-wrapper .sc119-form {
             background: #ebf3f4;
             border: 1px solid #eee;
             border-bottom: 3px solid #187681;
@@ -20,27 +20,27 @@
             border-radius: 4px;
         }
 
-        #shortcode-119 .sc119-form table {
+        .sc119-wrapper .sc119-form table {
             width: 100%;
             border-collapse: collapse;
             margin: 0;
         }
 
-        #shortcode-119 .sc119-form td {
+        .sc119-wrapper .sc119-form td {
             border: 1px solid #fff;
             padding: 10px;
             vertical-align: middle;
         }
 
-        #shortcode-119 .sc119-heading {
+        .sc119-wrapper .sc119-heading {
             background: #187681;
             color: #fff;
             font-weight: 600;
             text-align: left;
         }
 
-        #shortcode-119 input[type="text"],
-        #shortcode-119 select {
+        .sc119-wrapper input[type="text"],
+        .sc119-wrapper select {
             min-height: 36px;
             max-width: 100%;
             padding: 5px 8px;
@@ -50,30 +50,30 @@
             outline: none;
         }
 
-        #shortcode-119 input[type="text"] {
+        .sc119-wrapper input[type="text"] {
             width: 100%;
         }
 
-        #shortcode-119 input[type="text"]:focus,
-        #shortcode-119 select:focus {
+        .sc119-wrapper input[type="text"]:focus,
+        .sc119-wrapper select:focus {
             border-color: #187681;
         }
 
-        #shortcode-119 .sc119-date-select {
+        .sc119-wrapper .sc119-date-select {
             display: flex;
             flex-wrap: wrap;
             gap: 7px;
         }
 
-        #shortcode-119 .sc119-date-select select {
+        .sc119-wrapper .sc119-date-select select {
             min-width: 75px;
         }
 
-        #shortcode-119 .sc119-required {
+        .sc119-wrapper .sc119-required {
             color: #c00;
         }
 
-        #shortcode-119 .sc119-btn {
+        .sc119-wrapper .sc119-btn {
             display: inline-block;
             border: 0;
             border-radius: 4px;
@@ -87,12 +87,12 @@
             text-decoration: none !important;
         }
 
-        #shortcode-119 .sc119-btn:hover {
+        .sc119-wrapper .sc119-btn:hover {
             background: #125d65;
             color: #fff !important;
         }
 
-        #shortcode-119 .sc119-result {
+        .sc119-wrapper .sc119-result {
             display: none;
             margin-top: 20px;
             padding: 15px;
@@ -101,24 +101,24 @@
             border-top: 3px solid #187681;
         }
 
-        #shortcode-119 .sc119-result h3 {
+        .sc119-wrapper .sc119-result h3 {
             text-align: center;
             margin: 0 0 15px;
         }
 
-        #shortcode-119 .sc119-info {
+        .sc119-wrapper .sc119-info {
             margin: 8px 0;
             overflow-wrap: anywhere;
         }
 
-        #shortcode-119 .sc119-table-wrap {
+        .sc119-wrapper .sc119-table-wrap {
             width: 100%;
             overflow-x: auto;
             margin-top: 15px;
             -webkit-overflow-scrolling: touch;
         }
 
-        #shortcode-119 .sc119-vaccine-table {
+        .sc119-wrapper .sc119-vaccine-table {
             width: 100%;
             min-width: 560px;
             border-collapse: collapse;
@@ -126,51 +126,51 @@
             margin: 0;
         }
 
-        #shortcode-119 .sc119-vaccine-table th,
-        #shortcode-119 .sc119-vaccine-table td {
+        .sc119-wrapper .sc119-vaccine-table th,
+        .sc119-wrapper .sc119-vaccine-table td {
             border: 1px solid #187681;
             padding: 9px;
             text-align: left;
             vertical-align: top;
         }
 
-        #shortcode-119 .sc119-vaccine-table th {
+        .sc119-wrapper .sc119-vaccine-table th {
             background: #187681;
             color: #fff;
         }
 
-        #shortcode-119 .sc119-note {
+        .sc119-wrapper .sc119-note {
             font-size: 13px;
             font-style: italic;
             margin-top: 15px;
             line-height: 1.6;
         }
 
-        #shortcode-119 .sc119-error {
+        .sc119-wrapper .sc119-error {
             display: none;
             color: #c00;
             margin: 10px 0;
         }
 
         @media (max-width: 600px) {
-            #shortcode-119 .sc119-form {
+            .sc119-wrapper .sc119-form {
                 padding: 8px;
             }
 
-            #shortcode-119 .sc119-form td {
+            .sc119-wrapper .sc119-form td {
                 padding: 8px 6px;
             }
 
-            #shortcode-119 .sc119-form td:first-child {
+            .sc119-wrapper .sc119-form td:first-child {
                 width: 32%;
             }
 
-            #shortcode-119 .sc119-date-select select {
+            .sc119-wrapper .sc119-date-select select {
                 flex: 1;
                 min-width: 65px;
             }
 
-            #shortcode-119 .sc119-result {
+            .sc119-wrapper .sc119-result {
                 padding: 10px;
             }
         }
@@ -358,210 +358,209 @@
     </div>
 
     <script>
-        (function ($) {
-            'use strict';
+    (function () {
+        var script = document.currentScript;
+        var container = script ? script.closest('.sc119-wrapper') : null;
 
-            var $root = $('#shortcode-119');
+        if (!container) {
+            return;
+        }
 
-            if (!$root.length) {
+        var form = container.querySelector('.sc119-input-form');
+        var daySelect = container.querySelector('.sc119-day');
+        var monthSelect = container.querySelector('.sc119-month');
+        var yearSelect = container.querySelector('.sc119-year');
+        var errorBox = container.querySelector('.sc119-error');
+        var resultBox = container.querySelector('.sc119-result');
+
+        if (!form || !daySelect || !monthSelect || !yearSelect) {
+            return;
+        }
+
+        // Cập nhật danh sách ngày theo tháng và năm
+        function updateDays() {
+            var month = parseInt(monthSelect.value, 10);
+            var year = parseInt(yearSelect.value, 10);
+            var previousDay = daySelect.value;
+
+            if (!month || !year) {
                 return;
             }
 
-            var $day = $root.find('.sc119-day');
-            var $month = $root.find('.sc119-month');
-            var $year = $root.find('.sc119-year');
-            var $form = $root.find('.sc119-input-form');
-            var $error = $root.find('.sc119-error');
+            var maxDay = new Date(year, month, 0).getDate();
 
-            // Tạo danh sách ngày một lần, tránh option bị lặp.
-            for (var d = 1; d <= 31; d++) {
-                $day.append(
-                    $('<option>', {
-                        value: d,
-                        text: d
-                    })
-                );
+            daySelect.innerHTML = '<option value="">Ngày</option>';
+
+            for (var i = 1; i <= maxDay; i++) {
+                var option = document.createElement('option');
+                option.value = i;
+                option.textContent = i;
+                daySelect.appendChild(option);
             }
 
-            // Tính ngày hợp lệ theo tháng và năm đã chọn.
-            function updateDays() {
-                var month = parseInt($month.val(), 10);
-                var year = parseInt($year.val(), 10);
-                var currentDay = $day.val();
+            if (previousDay && parseInt(previousDay, 10) <= maxDay) {
+                daySelect.value = previousDay;
+            }
+        }
 
-                if (!month || !year) {
-                    return;
-                }
+        monthSelect.addEventListener('change', updateDays);
+        yearSelect.addEventListener('change', updateDays);
 
-                var maxDay = new Date(year, month, 0).getDate();
+        // Cộng tháng, xử lý trường hợp ngày cuối tháng
+        function addMonths(date, months) {
+            var result = new Date(
+                date.getFullYear(),
+                date.getMonth() + months,
+                1
+            );
 
-                $day.empty().append(
-                    $('<option>', {
-                        value: '',
-                        text: 'Ngày'
-                    })
-                );
+            var lastDay = new Date(
+                result.getFullYear(),
+                result.getMonth() + 1,
+                0
+            ).getDate();
 
-                for (var i = 1; i <= maxDay; i++) {
-                    $day.append(
-                        $('<option>', {
-                            value: i,
-                            text: i
-                        })
-                    );
-                }
+            result.setDate(Math.min(date.getDate(), lastDay));
 
-                if (currentDay && parseInt(currentDay, 10) <= maxDay) {
-                    $day.val(currentDay);
-                }
+            return result;
+        }
+
+        function formatDate(date) {
+            var day = ('0' + date.getDate()).slice(-2);
+            var month = ('0' + (date.getMonth() + 1)).slice(-2);
+            var year = date.getFullYear();
+
+            return day + '/' + month + '/' + year;
+        }
+
+        function showError(message) {
+            errorBox.textContent = message;
+            errorBox.style.display = 'block';
+            resultBox.style.display = 'none';
+        }
+
+        function hideError() {
+            errorBox.textContent = '';
+            errorBox.style.display = 'none';
+        }
+
+        // Xử lý xác nhận
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            hideError();
+            resultBox.style.display = 'none';
+
+            var babyNameInput = container.querySelector('.sc119-babyname');
+            var babyName = babyNameInput.value.trim();
+
+            var genderInput = form.querySelector(
+                'input[name="sc119_gender"]:checked'
+            );
+
+            var day = parseInt(daySelect.value, 10);
+            var month = parseInt(monthSelect.value, 10);
+            var year = parseInt(yearSelect.value, 10);
+
+            // Kiểm tra tên
+            if (!babyName) {
+                showError('Bạn chưa nhập tên của bé!');
+                babyNameInput.focus();
+                return;
             }
 
-            $month.on('change', updateDays);
-            $year.on('change', updateDays);
-
-            // Cộng tháng và xử lý ngày cuối tháng.
-            function addMonths(date, months) {
-                var result = new Date(
-                    date.getFullYear(),
-                    date.getMonth(),
-                    1
-                );
-
-                result.setMonth(result.getMonth() + months);
-
-                var lastDay = new Date(
-                    result.getFullYear(),
-                    result.getMonth() + 1,
-                    0
-                ).getDate();
-
-                result.setDate(Math.min(date.getDate(), lastDay));
-
-                return result;
+            if (babyName.length > 50) {
+                showError('Tên bé không được vượt quá 50 ký tự!');
+                babyNameInput.focus();
+                return;
             }
 
-            function formatDate(date) {
-                var day = ('0' + date.getDate()).slice(-2);
-                var month = ('0' + (date.getMonth() + 1)).slice(-2);
-                var year = date.getFullYear();
-
-                return day + '/' + month + '/' + year;
+            // Kiểm tra giới tính
+            if (!genderInput) {
+                showError('Bạn chưa chọn giới tính!');
+                return;
             }
 
-            function showError(message) {
-                $error.text(message).show();
-                $root.find('.sc119-result').hide();
+            // Kiểm tra ngày sinh
+            if (!day || !month || !year) {
+                showError('Vui lòng chọn đầy đủ ngày, tháng và năm sinh!');
+                return;
             }
 
-            $form.on('submit', function (e) {
-                e.preventDefault();
+            var birthDate = new Date(year, month - 1, day);
 
-                $error.hide().text('');
+            if (
+                birthDate.getFullYear() !== year ||
+                birthDate.getMonth() !== month - 1 ||
+                birthDate.getDate() !== day
+            ) {
+                showError('Ngày sinh không hợp lệ!');
+                return;
+            }
 
-                var babyname = $.trim($root.find('.sc119-babyname').val());
-                var sex = $root.find('input[name="sc119_gender"]:checked').val();
+            var today = new Date();
+            today.setHours(23, 59, 59, 999);
 
-                var day = parseInt($day.val(), 10);
-                var month = parseInt($month.val(), 10);
-                var year = parseInt($year.val(), 10);
+            if (birthDate > today) {
+                showError('Ngày sinh không được lớn hơn ngày hiện tại!');
+                return;
+            }
 
-                if (!babyname) {
-                    showError('Bạn chưa nhập tên của bé!');
-                    return;
-                }
+            // Hiển thị thông tin em bé
+            container.querySelector('.sc119-result-name').textContent = babyName;
 
-                if (babyname.length > 50) {
-                    showError('Tên bé không được vượt quá 50 ký tự!');
-                    return;
-                }
+            container.querySelector('.sc119-result-gender').textContent =
+                genderInput.value === 'male' ? 'Nam' : 'Nữ';
 
-                // Cho phép chữ tiếng Việt, dấu cách, dấu gạch nối và dấu nháy.
-                if (!/^[\p{L}\p{M}\s'-]+$/u.test(babyname)) {
-                    showError('Tên bé chỉ được chứa chữ cái và khoảng trắng!');
-                    return;
-                }
+            container.querySelector('.sc119-result-birthday').textContent =
+                'Ngày ' + day + ', tháng ' + month + ', năm ' + year;
 
-                if (sex !== 'male' && sex !== 'female') {
-                    showError('Bạn chưa chọn giới tính!');
-                    return;
-                }
+            // Tính ngày tiêm dự kiến
+            var vaccineMonths = [2, 3, 4, 5, 9, 18];
 
-                if (!day || !month || !year) {
-                    showError('Vui lòng chọn đầy đủ ngày, tháng và năm sinh!');
-                    return;
-                }
+            vaccineMonths.forEach(function (months) {
+                var dueDate = addMonths(birthDate, months);
 
-                var birthDate = new Date(year, month - 1, day);
-
-                if (
-                    birthDate.getFullYear() !== year ||
-                    birthDate.getMonth() !== month - 1 ||
-                    birthDate.getDate() !== day
-                ) {
-                    showError('Ngày sinh không hợp lệ!');
-                    return;
-                }
-
-                var today = new Date();
-                today.setHours(23, 59, 59, 999);
-
-                if (birthDate > today) {
-                    showError('Ngày sinh không được lớn hơn ngày hiện tại!');
-                    return;
-                }
-
-                // Hiển thị thông tin bé.
-                $root.find('.sc119-result-name').text(babyname);
-                $root.find('.sc119-result-gender').text(
-                    sex === 'male' ? 'Nam' : 'Nữ'
-                );
-                $root.find('.sc119-result-birthday').text(
-                    'Ngày ' + day + ', tháng ' + month + ', năm ' + year
-                );
-
-                // Tính ngày dự kiến theo ngày sinh cộng số tháng.
-                var vaccineMonths = [2, 3, 4, 5, 9, 18];
-
-                $.each(vaccineMonths, function (index, months) {
-                    var dueDate = addMonths(birthDate, months);
-
-                    $root.find('.sc119-due-' + months).text(
-                        formatDate(dueDate)
-                    );
-                });
-
-                var newbornDate = new Date(birthDate.getTime());
-                newbornDate.setDate(newbornDate.getDate() + 1);
-
-                $root.find('.sc119-newborn-date').text(
-                    'Trong 24 giờ sau sinh (khoảng ' +
-                    formatDate(newbornDate) + ')'
-                );
-
-                // Đổi màu theo giới tính như giao diện gốc.
-                if (sex === 'female') {
-                    $root.find('.sc119-form').css({
-                        background: '#fff0f5',
-                        borderBottomColor: '#d66b91'
-                    });
-                    $root.find('.sc119-result').css({
-                        background: '#fff0f5',
-                        borderTopColor: '#d66b91'
-                    });
-                } else {
-                    $root.find('.sc119-form').css({
-                        background: '#ebf3f4',
-                        borderBottomColor: '#187681'
-                    });
-                    $root.find('.sc119-result').css({
-                        background: '#ebf3f4',
-                        borderTopColor: '#187681'
-                    });
-                }
-
-                $root.find('.sc119-result').stop(true, true).slideDown(200);
+                container.querySelector(
+                    '.sc119-due-' + months
+                ).textContent = formatDate(dueDate);
             });
 
-        })(jQuery);
+            // Mốc sơ sinh: giữ nội dung 24 giờ sau sinh như lịch gốc
+            container.querySelector('.sc119-newborn-date').textContent =
+                '24 giờ sau sinh';
+
+            // Đổi màu giao diện theo giới tính
+            var formBox = container.querySelector('.sc119-form');
+
+            if (genderInput.value === 'female') {
+                formBox.style.background = '#fff0f5';
+                formBox.style.borderBottomColor = '#d66b91';
+
+                resultBox.style.background = '#fff0f5';
+                resultBox.style.borderTopColor = '#d66b91';
+            } else {
+                formBox.style.background = '#ebf3f4';
+                formBox.style.borderBottomColor = '#187681';
+
+                resultBox.style.background = '#ebf3f4';
+                resultBox.style.borderTopColor = '#187681';
+            }
+
+            resultBox.style.display = 'block';
+        });
+
+        // Ẩn kết quả cũ khi thay đổi thông tin
+        form.addEventListener('input', function () {
+            resultBox.style.display = 'none';
+            hideError();
+        });
+
+        form.addEventListener('change', function () {
+            resultBox.style.display = 'none';
+            hideError();
+        });
+
+    })();
     </script>
 </div>

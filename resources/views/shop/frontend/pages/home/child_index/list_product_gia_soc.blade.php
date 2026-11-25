@@ -73,6 +73,7 @@
                         @endif
                     </div> -->
                     <span class="text-info">Liên hệ</span>
+                    <div class="price-old"></div>
                     @elseif($val['prescription_drug'] == 1)
                     <span class="text-info">Thuốc kê đơn</span>
                     <div class="price-old"></div>
