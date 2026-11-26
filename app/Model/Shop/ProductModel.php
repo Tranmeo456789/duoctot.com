@@ -534,29 +534,31 @@ class ProductModel extends BackEndModel
             }
             $result = $results;
         }
+        
         if ($options['task'] == "list-items-search") {
             $query = $this::query()
                 ->with(['unitProduct'])
-                ->select('id','name','image','price','percent_discount','unit_id','specification','slug','show_price','alt_image','title_image','prescription_drug','hidden_cart','user_id')
+                ->select('id','name','image','price','percent_discount','unit_id',
+                'specification','slug','show_price','alt_image','title_image','prescription_drug',
+                'hidden_cart','user_id')
                 ->where('status_product', 'da_duyet');
-            // filter user bán trước để tận dụng index
+            // Filter user bán
             if (!empty($params['user_sell'])) {
                 $query->where('user_id', $params['user_sell']);
             }
-            // SEARCH tối ưu bằng FULLTEXT
+            // Tìm kiếm FULLTEXT + LIKE
             if (!empty($params['keyword'])) {
                 $keyword = strip_tags($params['keyword']);
                 $keyword = preg_replace('/[^\p{L}\p{N}\s\-]/u', '', $keyword);
                 $keyword = trim($keyword);
                 if ($keyword !== '') {
                     $searchString = collect(explode(' ', $keyword))
-                    ->map(function ($word) {
-                        // Bỏ ký tự vận hành của FULLTEXT BOOLEAN MODE khỏi từng từ
-                        return preg_replace('/[+\-<>()~*"@]+/', '', $word);
-                    })
-                    ->filter(fn($word) => $word !== '')
-                    ->map(fn($word) => '+' . $word . '*')
-                    ->implode(' ');
+                        ->map(function ($word) {
+                            return preg_replace('/[+\-<>()~*"@]+/', '', $word);
+                        })
+                        ->filter(fn($word) => $word !== '')
+                        ->map(fn($word) => '+' . $word . '*')
+                        ->implode(' ');
                     if ($searchString !== '') {
                         $query->where(function ($q) use ($searchString, $keyword) {
                             $q->whereRaw(
@@ -565,49 +567,73 @@ class ProductModel extends BackEndModel
                             )
                             ->orWhere('name', 'LIKE', '%' . $keyword . '%');
                         });
+                        // Ưu tiên tên chứa nguyên cụm từ khóa
                         $query->orderByRaw(
                             "CASE WHEN name LIKE ? THEN 1 ELSE 2 END",
                             ['%' . $keyword . '%']
                         );
+                        // Giữ nguyên xếp hạng FULLTEXT
                         $query->orderByRaw(
                             "MATCH(keyword_search) AGAINST(? IN BOOLEAN MODE) DESC",
                             [$searchString]
                         );
                     } else {
-                        // Nếu sau khi lọc không còn từ nào hợp lệ, chỉ search bằng LIKE
                         $query->where('name', 'LIKE', '%' . $keyword . '%');
                     }
                 }
-            } else {
-                $query->orderBy('id', 'asc');
             }
-            // limit cuối cùng
-            $limit = $params['limit'] ?? 30;
-            $result = $query->limit($limit)->get();
+            // Ưu tiên sản phẩm của user đặc biệt
+            // Chỉ áp dụng sau thứ tự xếp hạng tìm kiếm
+            $query->orderByRaw(
+                'CASE WHEN user_id = ? THEN 0 ELSE 1 END',
+                [1984152952]
+            );
+            // Đảm bảo thứ tự ổn định khi chuyển trang
+            $query->orderBy('id', 'asc');
+            // Phân trang trực tiếp tại SQL
+            // Giới hạn tối đa 500 sản phẩm phù hợp nhất
+            // Lấy tối đa 500 ID sản phẩm theo đúng thứ tự tìm kiếm
+            $top500Ids = (clone $query)
+                ->limit(500)
+                ->pluck('products.id')
+                ->toArray();
+            // Chỉ giữ lại 500 sản phẩm đã lấy được
+            $query->whereIn('products.id', $top500Ids);
+            // Phân trang 10 sản phẩm
+            $perPage = 10;
+            $currentPage = max(1, (int) ($params['page'] ?? 1));
+            $result = $query->paginate(
+                $perPage,
+                ['*'],
+                'page',
+                $currentPage
+            );
         }
         if ($options['task'] == "list-items-search-user-has-login") {
             $query = $this::query()
                 ->with(['unitProduct'])
-                ->select('id','name','image','price','percent_discount','unit_id','specification','slug','show_price','alt_image','title_image','prescription_drug','hidden_cart','user_id')
-                 ->whereIn('status_product', ['da_duyet', 'sp_an']);
-            // filter user bán trước để tận dụng index
+                ->select('id','name','image','price','percent_discount','unit_id','specification',
+                    'slug','show_price','alt_image','title_image','prescription_drug',
+                    'hidden_cart','user_id'
+                )
+                ->whereIn('status_product', ['da_duyet', 'sp_an']);
+            // Filter user bán
             if (!empty($params['user_sell'])) {
                 $query->where('user_id', $params['user_sell']);
             }
-            // SEARCH tối ưu bằng FULLTEXT
+            // Tìm kiếm FULLTEXT + LIKE
             if (!empty($params['keyword'])) {
                 $keyword = strip_tags($params['keyword']);
                 $keyword = preg_replace('/[^\p{L}\p{N}\s\-]/u', '', $keyword);
                 $keyword = trim($keyword);
                 if ($keyword !== '') {
                     $searchString = collect(explode(' ', $keyword))
-                    ->map(function ($word) {
-                        // Bỏ ký tự vận hành của FULLTEXT BOOLEAN MODE khỏi từng từ
-                        return preg_replace('/[+\-<>()~*"@]+/', '', $word);
-                    })
-                    ->filter(fn($word) => $word !== '')
-                    ->map(fn($word) => '+' . $word . '*')
-                    ->implode(' ');
+                        ->map(function ($word) {
+                            return preg_replace('/[+\-<>()~*"@]+/', '', $word);
+                        })
+                        ->filter(fn($word) => $word !== '')
+                        ->map(fn($word) => '+' . $word . '*')
+                        ->implode(' ');
                     if ($searchString !== '') {
                         $query->where(function ($q) use ($searchString, $keyword) {
                             $q->whereRaw(
@@ -616,25 +642,45 @@ class ProductModel extends BackEndModel
                             )
                             ->orWhere('name', 'LIKE', '%' . $keyword . '%');
                         });
+                        // Ưu tiên tên chứa nguyên cụm từ khóa
                         $query->orderByRaw(
                             "CASE WHEN name LIKE ? THEN 1 ELSE 2 END",
                             ['%' . $keyword . '%']
                         );
+                        // Giữ nguyên xếp hạng FULLTEXT
                         $query->orderByRaw(
                             "MATCH(keyword_search) AGAINST(? IN BOOLEAN MODE) DESC",
                             [$searchString]
                         );
                     } else {
-                        // Nếu sau khi lọc không còn từ nào hợp lệ, chỉ search bằng LIKE
                         $query->where('name', 'LIKE', '%' . $keyword . '%');
                     }
                 }
-            } else {
-                $query->orderBy('id', 'asc');
             }
-            // limit cuối cùng
-            $limit = $params['limit'] ?? 30;
-            $result = $query->limit($limit)->get();
+            // Ưu tiên sản phẩm của user đặc biệt
+            $query->orderByRaw(
+                'CASE WHEN user_id = ? THEN 0 ELSE 1 END',
+                [1984152952]
+            );
+            // Đảm bảo thứ tự ổn định
+            $query->orderBy('id', 'asc');
+            // Phân trang trực tiếp tại SQL
+            // Lấy tối đa 500 sản phẩm theo đúng thứ tự tìm kiếm
+            $top500Ids = (clone $query)
+                ->limit(500)
+                ->pluck('products.id')
+                ->toArray();
+            // Chỉ giữ lại 500 sản phẩm đã lấy được
+            $query->whereIn('products.id', $top500Ids);
+            // Phân trang 10 sản phẩm
+            $perPage = 10;
+            $currentPage = max(1, (int) ($params['page'] ?? 1));
+            $result = $query->paginate(
+                $perPage,
+                ['*'],
+                'page',
+                $currentPage
+            );
         }
         if ($options['task'] == "get-list-items-add-database-wordpress") {
             $query = $this::select('id','name','type','code','cat_product_id','price','trademark_id','country_id','specification','image','slug','dosage_forms','elements','expiration_date','brand_origin_id','benefit','general_info','prescribe','dosage','producer_id','note','preserve','albumImageHash')

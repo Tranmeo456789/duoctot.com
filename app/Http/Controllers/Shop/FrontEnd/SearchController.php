@@ -327,10 +327,13 @@ class SearchController extends ShopFrontEndController
             "/"
         );
         $_COOKIE["keywordHistory"] = json_encode($keywordHistory);
-        // 2. Tìm sản phẩm - giữ nguyên logic cũ
+        // 2. Tìm sản phẩm - phân trang SQL
         $session = $request->session();
+        $page = max(1, (int) $request->input('page', 1));
+        $params['page'] = $page;
+        // Khách đã đăng nhập
         if ($session->has('user')) {
-            $cacheKey = 'duoctot_search_login_' . $keyword;
+            $cacheKey = 'duoctot_search_login_' . $keyword . '_page_' . $page;
             $itemSearch = Cache::tags('duoctot_search')->remember(
                 $cacheKey,
                 1800,
@@ -341,7 +344,8 @@ class SearchController extends ShopFrontEndController
                 }
             );
         } else {
-            $cacheKey = 'duoctot_search_guest_' . $keyword;
+            // Khách chưa đăng nhập
+            $cacheKey = 'duoctot_search_guest_' . $keyword . '_page_' . $page;
             $itemSearch = Cache::tags('duoctot_search')->remember(
                 $cacheKey,
                 1800,
@@ -352,10 +356,26 @@ class SearchController extends ShopFrontEndController
                 }
             );
         }
-        // Ưu tiên sản phẩm của user_id = 1984152952 lên đầu
-        $itemSearch = collect($itemSearch)->sortBy(function ($item) {
-            return (int) ($item['user_id'] ?? 0) === 1984152952 ? 0 : 1;
-        })->values();
+        // Tổng số sản phẩm
+        $totalProduct = $itemSearch->total();
+        // 3. Nếu là AJAX thì chỉ trả HTML danh sách và phân trang
+        if ($request->ajax()) {
+            $html = view(
+                $this->pathViewController . 'child_view.list_product',
+                ['items' => $itemSearch]
+            )->render();
+            $pagination = view(
+                $this->pathViewController . 'child_view.pagination',
+                ['itemSearch' => $itemSearch]
+            )->render();
+            return response()->json([
+                'html' => $html,
+                'pagination' => $pagination,
+                'totalProduct' => $totalProduct,
+                'currentPage' => $itemSearch->currentPage(),
+                'lastPage' => $itemSearch->lastPage()
+            ]);
+        }
         // 3. Tách từ khóa để tìm thêm kết quả gần đúng
         // Vẫn giữ nguyên $keyword để ưu tiên tìm nguyên cụm trước
         $words = preg_split('/\s+/u', $keyword);
@@ -426,9 +446,9 @@ class SearchController extends ShopFrontEndController
         });
         // 7. Trả dữ liệu ra giao diện
         $title = 'Kết quả tìm kiếm';
-        $totalProduct = count($itemSearch);
         $totalUser = isset($userSearch) ? $userSearch->count() : 0;
         $totalResult = $totalProduct + $totalUser;
+        
         return view(
             $this->pathViewController . 'view',
             compact('keyword', 'itemSearch', 'userSearch', 'title','totalResult')
