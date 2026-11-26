@@ -546,6 +546,11 @@ class ProductModel extends BackEndModel
             if (!empty($params['user_sell'])) {
                 $query->where('user_id', $params['user_sell']);
             }
+            // Ưu tiên sản phẩm của user đặc biệt
+            $query->orderByRaw(
+                'CASE WHEN user_id = ? THEN 0 ELSE 1 END',
+                [1984152952]
+            );
             // Tìm kiếm FULLTEXT + LIKE
             if (!empty($params['keyword'])) {
                 $keyword = strip_tags($params['keyword']);
@@ -582,12 +587,6 @@ class ProductModel extends BackEndModel
                     }
                 }
             }
-            // Ưu tiên sản phẩm của user đặc biệt
-            // Chỉ áp dụng sau thứ tự xếp hạng tìm kiếm
-            $query->orderByRaw(
-                'CASE WHEN user_id = ? THEN 0 ELSE 1 END',
-                [1984152952]
-            );
             // Đảm bảo thứ tự ổn định khi chuyển trang
             $query->orderBy('id', 'asc');
             // Phân trang trực tiếp tại SQL
@@ -621,6 +620,11 @@ class ProductModel extends BackEndModel
             if (!empty($params['user_sell'])) {
                 $query->where('user_id', $params['user_sell']);
             }
+            // Ưu tiên sản phẩm của user đặc biệt
+            $query->orderByRaw(
+                'CASE WHEN user_id = ? THEN 0 ELSE 1 END',
+                [1984152952]
+            );
             // Tìm kiếm FULLTEXT + LIKE
             if (!empty($params['keyword'])) {
                 $keyword = strip_tags($params['keyword']);
@@ -657,11 +661,7 @@ class ProductModel extends BackEndModel
                     }
                 }
             }
-            // Ưu tiên sản phẩm của user đặc biệt
-            $query->orderByRaw(
-                'CASE WHEN user_id = ? THEN 0 ELSE 1 END',
-                [1984152952]
-            );
+            
             // Đảm bảo thứ tự ổn định
             $query->orderBy('id', 'asc');
             // Phân trang trực tiếp tại SQL
