@@ -28,7 +28,7 @@
                             </a>
                         </div>
                         <div class="swiper-slide text-center">
-                            <a href="{{route('fe.search.viewHome', ['keyword' => 'abbvie'])}}">
+                            <a href="{{route('fe.search.saveHome', ['keyword' => 'abbvie'])}}">
                                 <img src="{{asset('laravel-filemanager/fileUpload/banner/banner_abbvie.webp')}}" alt="tdoctor" class="img-fluid" width="860" height="260" loading="lazy">
                             </a>
                         </div>
@@ -38,57 +38,57 @@
                             </a>
                         </div>
                         <div class="swiper-slide text-center">
-                            <a href="{{route('fe.search.viewHome', ['keyword' => 'astrazeneca'])}}">
+                            <a href="{{route('fe.search.saveHome', ['keyword' => 'astrazeneca'])}}">
                                 <img src="{{asset('laravel-filemanager/fileUpload/banner/banner_astrazeneca.webp')}}" alt="tdoctor" class="img-fluid" width="860" height="260" loading="lazy">
                             </a>
                         </div>
                         <div class="swiper-slide text-center">
-                            <a href="{{route('fe.search.viewHome', ['keyword' => 'merck'])}}">
+                            <a href="{{route('fe.search.saveHome', ['keyword' => 'merck'])}}">
                                 <img src="{{asset('laravel-filemanager/fileUpload/banner/banner_merck.webp')}}" alt="tdoctor" class="img-fluid" width="860" height="260" loading="lazy">
                             </a>
                         </div>
                         <div class="swiper-slide text-center">
-                            <a href="{{route('fe.search.viewHome', ['keyword' => 'roche'])}}">
+                            <a href="{{route('fe.search.saveHome', ['keyword' => 'roche'])}}">
                                 <img src="{{asset('laravel-filemanager/fileUpload/banner/banner_roche.webp')}}" alt="tdoctor" class="img-fluid" width="860" height="260" loading="lazy">
                             </a>
                         </div>
                         <div class="swiper-slide text-center">
-                            <a href="{{route('fe.search.viewHome', ['keyword' => 'pfizer'])}}">
+                            <a href="{{route('fe.search.saveHome', ['keyword' => 'pfizer'])}}">
                                 <img src="{{asset('laravel-filemanager/fileUpload/banner/banner_pfizer.webp')}}" alt="tdoctor" class="img-fluid" width="860" height="260" loading="lazy">
                             </a>
                         </div>
                         <div class="swiper-slide text-center">
-                            <a href="{{route('fe.search.viewHome', ['keyword' => 'nordisk'])}}">
+                            <a href="{{route('fe.search.saveHome', ['keyword' => 'nordisk'])}}">
                                 <img src="{{asset('laravel-filemanager/fileUpload/banner/banner_novo_nordisk.webp')}}" alt="tdoctor" class="img-fluid" width="860" height="260" loading="lazy">
                             </a>
                         </div>
                         <div class="swiper-slide text-center">
-                            <a href="{{route('fe.search.viewHome', ['keyword' => 'sanofi'])}}">
+                            <a href="{{route('fe.search.saveHome', ['keyword' => 'sanofi'])}}">
                                 <img src="{{asset('laravel-filemanager/fileUpload/banner/banner_sanofi.webp')}}" alt="tdoctor" class="img-fluid" width="860" height="260" loading="lazy">
                             </a>
                         </div>
                         <div class="swiper-slide text-center">
-                            <a href="{{route('fe.search.viewHome', ['keyword' => 'amgen'])}}">
+                            <a href="{{route('fe.search.saveHome', ['keyword' => 'amgen'])}}">
                                 <img src="{{asset('laravel-filemanager/fileUpload/banner/banner_amgen.webp')}}" alt="tdoctor" class="img-fluid" width="860" height="260" loading="lazy">
                             </a>
                         </div>
                         <div class="swiper-slide text-center">
-                            <a href="{{route('fe.search.viewHome', ['keyword' => 'novartis'])}}">
+                            <a href="{{route('fe.search.saveHome', ['keyword' => 'novartis'])}}">
                                 <img src="{{asset('laravel-filemanager/fileUpload/banner/banner_novartis.webp')}}" alt="tdoctor" class="img-fluid" width="860" height="260" loading="lazy">
                             </a>
                         </div>
                         <div class="swiper-slide text-center">
-                            <a href="{{route('fe.search.viewHome', ['keyword' => 'Bristol'])}}">
+                            <a href="{{route('fe.search.saveHome', ['keyword' => 'Bristol'])}}">
                                 <img src="{{asset('laravel-filemanager/fileUpload/banner/banner_bristol _yers_squibb.webp')}}" alt="tdoctor" class="img-fluid" width="860" height="260" loading="lazy">
                             </a>
                         </div>
                         <div class="swiper-slide text-center">
-                            <a href="{{route('fe.search.viewHome', ['keyword' => 'GSK'])}}">
+                            <a href="{{route('fe.search.saveHome', ['keyword' => 'GSK'])}}">
                                 <img src="{{asset('laravel-filemanager/fileUpload/banner/banner_gsk.webp')}}" alt="tdoctor" class="img-fluid" width="860" height="260" loading="lazy">
                             </a>
                         </div>
                         <div class="swiper-slide text-center">
-                            <a href="{{route('fe.search.viewHome', ['keyword' => 'mekophar'])}}">
+                            <a href="{{route('fe.search.saveHome', ['keyword' => 'mekophar'])}}">
                                 <img src="{{asset('laravel-filemanager/fileUpload/banner/banner_mekophar.webp')}}" alt="tdoctor" class="img-fluid" width="860" height="260" loading="lazy">
                             </a>
                         </div>
@@ -119,7 +119,7 @@
                             </a>
                         </div>
                         <div class="swiper-slide text-center">
-                            <a href="{{route('fe.search.viewHome', ['keyword' => 'abbvie'])}}">
+                            <a href="{{route('fe.search.saveHome', ['keyword' => 'abbvie'])}}">
                                 <img src="{{asset('laravel-filemanager/fileUpload/banner/banner_abbvie_mobi.webp')}}" alt="tdoctor" class="img-fluid" width="428" height="131" loading="lazy">
                             </a>
                         </div>
@@ -129,57 +129,57 @@
                             </a>
                         </div>
                         <div class="swiper-slide text-center">
-                            <a href="{{route('fe.search.viewHome', ['keyword' => 'astrazeneca'])}}">
+                            <a href="{{route('fe.search.saveHome', ['keyword' => 'astrazeneca'])}}">
                                 <img src="{{asset('laravel-filemanager/fileUpload/banner/banner_astrazeneca_mobi.webp')}}" alt="tdoctor" class="img-fluid" width="428" height="131" loading="lazy">
                             </a>
                         </div>
                         <div class="swiper-slide text-center">
-                            <a href="{{route('fe.search.viewHome', ['keyword' => 'merck'])}}">
+                            <a href="{{route('fe.search.saveHome', ['keyword' => 'merck'])}}">
                                 <img src="{{asset('laravel-filemanager/fileUpload/banner/banner_merck_mobi.webp')}}" alt="tdoctor" class="img-fluid" width="428" height="131" loading="lazy">
                             </a>
                         </div>
                         <div class="swiper-slide text-center">
-                            <a href="{{route('fe.search.viewHome', ['keyword' => 'roche'])}}">
+                            <a href="{{route('fe.search.saveHome', ['keyword' => 'roche'])}}">
                                 <img src="{{asset('laravel-filemanager/fileUpload/banner/banner_roche_mobi.webp')}}" alt="tdoctor" class="img-fluid" width="428" height="131" loading="lazy">
                             </a>
                         </div>
                         <div class="swiper-slide text-center">
-                            <a href="{{route('fe.search.viewHome', ['keyword' => 'pfizer'])}}">
+                            <a href="{{route('fe.search.saveHome', ['keyword' => 'pfizer'])}}">
                                 <img src="{{asset('laravel-filemanager/fileUpload/banner/banner_pfizer_mobi.webp')}}" alt="tdoctor" class="img-fluid" width="428" height="131" loading="lazy">
                             </a>
                         </div>
                         <div class="swiper-slide text-center">
-                            <a href="{{route('fe.search.viewHome', ['keyword' => 'nordisk'])}}">
+                            <a href="{{route('fe.search.saveHome', ['keyword' => 'nordisk'])}}">
                                 <img src="{{asset('laravel-filemanager/fileUpload/banner/banner_novo_nordisk_mobi.webp')}}" alt="tdoctor" class="img-fluid" width="428" height="131" loading="lazy">
                             </a>
                         </div>
                         <div class="swiper-slide text-center">
-                            <a href="{{route('fe.search.viewHome', ['keyword' => 'sanofi'])}}">
+                            <a href="{{route('fe.search.saveHome', ['keyword' => 'sanofi'])}}">
                                 <img src="{{asset('laravel-filemanager/fileUpload/banner/banner_sanofi_mobi.webp')}}" alt="tdoctor" class="img-fluid" width="428" height="131" loading="lazy">
                             </a>
                         </div>
                         <div class="swiper-slide text-center">
-                            <a href="{{route('fe.search.viewHome', ['keyword' => 'amgen'])}}">
+                            <a href="{{route('fe.search.saveHome', ['keyword' => 'amgen'])}}">
                                 <img src="{{asset('laravel-filemanager/fileUpload/banner/banner_amgen_mobi.webp')}}" alt="tdoctor" class="img-fluid" width="428" height="131" loading="lazy">
                             </a>
                         </div>
                         <div class="swiper-slide text-center">
-                            <a href="{{route('fe.search.viewHome', ['keyword' => 'novartis'])}}">
+                            <a href="{{route('fe.search.saveHome', ['keyword' => 'novartis'])}}">
                                 <img src="{{asset('laravel-filemanager/fileUpload/banner/banner_novartis_mobi.webp')}}" alt="tdoctor" class="img-fluid" width="428" height="131" loading="lazy">
                             </a>
                         </div>
                         <div class="swiper-slide text-center">
-                            <a href="{{route('fe.search.viewHome', ['keyword' => 'Bristol'])}}">
+                            <a href="{{route('fe.search.saveHome', ['keyword' => 'Bristol'])}}">
                                 <img src="{{asset('laravel-filemanager/fileUpload/banner/banner_bristol _yers_squibb_mobi.webp')}}" alt="tdoctor" class="img-fluid" width="428" height="131" loading="lazy">
                             </a>
                         </div>
                         <div class="swiper-slide text-center">
-                            <a href="{{route('fe.search.viewHome', ['keyword' => 'GSK'])}}">
+                            <a href="{{route('fe.search.saveHome', ['keyword' => 'GSK'])}}">
                                 <img src="{{asset('laravel-filemanager/fileUpload/banner/banner_gsk_mobi.webp')}}" alt="tdoctor" class="img-fluid" width="428" height="131" loading="lazy">
                             </a>
                         </div>
                         <div class="swiper-slide text-center">
-                            <a href="{{route('fe.search.viewHome', ['keyword' => 'mekophar'])}}">
+                            <a href="{{route('fe.search.saveHome', ['keyword' => 'mekophar'])}}">
                                 <img src="{{asset('laravel-filemanager/fileUpload/banner/banner_mekophar_mobi.webp')}}" alt="tdoctor" class="img-fluid" width="428" height="131" loading="lazy">
                             </a>
                         </div>

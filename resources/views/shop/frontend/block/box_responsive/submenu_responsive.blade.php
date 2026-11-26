@@ -64,21 +64,21 @@ $phoneContact=$phoneContact??'0345488247';
             <div class="iconmnrhv"><img src="{{asset('images/shop/arrowd.png')}}" alt="tdoctor" loading="lazy" width="30" height="30" decoding="async"></div>
             <div class="submenu1res">
                 <ul>
-                    <li><a href="{{route('fe.search.viewHome', ['keyword' => 'pfizer'])}}">Pfizer</a></li>
-                    <li><a href="{{route('fe.search.viewHome', ['keyword' => 'astrazeneca'])}}">Astrazeneca</a></li>
-                    <li><a href="{{route('fe.search.viewHome', ['keyword' => 'sanofi'])}}">Sanofi</a></li>
-                    <li><a href="{{route('fe.search.viewHome', ['keyword' => 'GSK'])}}">GSK</a></li>
-                    <li><a href="{{route('fe.search.viewHome', ['keyword' => 'Mekophar'])}}">Mekophar</a></li>
-                    <li><a href="{{route('fe.search.viewHome', ['keyword' => 'Novartis'])}}">Novartis</a></li>
-                    <li><a href="{{route('fe.search.viewHome', ['keyword' => 'trungson'])}}">TRUNGSON HEALTHCARE</a></li>
-                    <li><a href="{{route('fe.search.viewHome', ['keyword' => 'NOHTUS'])}}">NOHTUS</a></li>
-                    <li><a href="{{route('fe.search.viewHome', ['keyword' => 'TRAPHACO'])}}">TRAPHACO</a></li>
-                    <li><a href="{{route('fe.search.viewHome', ['keyword' => 'DOMESCO'])}}">DOMESCO</a></li>
-                    <li><a href="{{route('fe.search.viewHome', ['keyword' => 'NAM DƯỢC'])}}">NAM DƯỢC</a></li>
-                    <li><a href="{{route('fe.search.viewHome', ['keyword' => 'Sâm Ngọc Linh'])}}">Sâm Ngọc Linh</a></li>
-                    <li><a href="{{route('fe.search.viewHome', ['keyword' => 'ORYKO'])}}">ORYKO</a></li>
-                    <li><a href="{{route('fe.search.viewHome', ['keyword' => 'Nhung Hươu Việt'])}}">Nhung Hươu Việt</a></li>
-                    <li><a href="{{route('fe.search.viewHome', ['keyword' => 'Nano Curcumin'])}}">Nano Curcumin</a></li>
+                    <li><a href="{{route('fe.search.saveHome', ['keyword' => 'pfizer'])}}">Pfizer</a></li>
+                    <li><a href="{{route('fe.search.saveHome', ['keyword' => 'astrazeneca'])}}">Astrazeneca</a></li>
+                    <li><a href="{{route('fe.search.saveHome', ['keyword' => 'sanofi'])}}">Sanofi</a></li>
+                    <li><a href="{{route('fe.search.saveHome', ['keyword' => 'GSK'])}}">GSK</a></li>
+                    <li><a href="{{route('fe.search.saveHome', ['keyword' => 'Mekophar'])}}">Mekophar</a></li>
+                    <li><a href="{{route('fe.search.saveHome', ['keyword' => 'Novartis'])}}">Novartis</a></li>
+                    <li><a href="{{route('fe.search.saveHome', ['keyword' => 'trungson'])}}">TRUNGSON HEALTHCARE</a></li>
+                    <li><a href="{{route('fe.search.saveHome', ['keyword' => 'NOHTUS'])}}">NOHTUS</a></li>
+                    <li><a href="{{route('fe.search.saveHome', ['keyword' => 'TRAPHACO'])}}">TRAPHACO</a></li>
+                    <li><a href="{{route('fe.search.saveHome', ['keyword' => 'DOMESCO'])}}">DOMESCO</a></li>
+                    <li><a href="{{route('fe.search.saveHome', ['keyword' => 'NAM DƯỢC'])}}">NAM DƯỢC</a></li>
+                    <li><a href="{{route('fe.search.saveHome', ['keyword' => 'Sâm Ngọc Linh'])}}">Sâm Ngọc Linh</a></li>
+                    <li><a href="{{route('fe.search.saveHome', ['keyword' => 'ORYKO'])}}">ORYKO</a></li>
+                    <li><a href="{{route('fe.search.saveHome', ['keyword' => 'Nhung Hươu Việt'])}}">Nhung Hươu Việt</a></li>
+                    <li><a href="{{route('fe.search.saveHome', ['keyword' => 'Nano Curcumin'])}}">Nano Curcumin</a></li>
                 </ul>
             </div>
         </div>

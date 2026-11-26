@@ -76,14 +76,14 @@
     <div class="clearfix list-unstyled ls_chon_thuong_hieu ls_product-view-add">
         <div class="swiper-slide p-1">
             <li class="position-relative">
-                <a href="{{route('fe.search.viewHome', ['keyword' => 'abbott'])}}" class="d-block">
+                <a href="{{route('fe.search.saveHome', ['keyword' => 'abbott'])}}" class="d-block">
                     <div class="wp-img-thumb-product mb-2">
                         <img loading="lazy" src="{{asset('public/fileUpload/banner/th_abbott.jpg')}}" alt="th_abbott" decoding="async">
                     </div>
                 </a>
             </li>
             <li class="position-relative">
-                <a href="{{route('fe.search.viewHome', ['keyword' => 'boehringer'])}}" class="d-block">
+                <a href="{{route('fe.search.saveHome', ['keyword' => 'boehringer'])}}" class="d-block">
                     <div class="wp-img-thumb-product mb-2">
                         <img loading="lazy" src="{{asset('public/fileUpload/banner/th_boehringer_ingelheim.jpg')}}" alt="th_boehringer_ingelheim" decoding="async">
                     </div>
@@ -92,14 +92,14 @@
         </div>
         <div class="swiper-slide p-1">
             <li class="position-relative">
-                <a href="{{route('fe.search.viewHome', ['keyword' => 'servier'])}}" class="d-block">
+                <a href="{{route('fe.search.saveHome', ['keyword' => 'servier'])}}" class="d-block">
                     <div class="wp-img-thumb-product mb-2">
                         <img loading="lazy" src="{{asset('public/fileUpload/banner/th_servier.jpg')}}" alt="servier" decoding="async">
                     </div>
                 </a>
             </li>
             <li class="position-relative">
-                <a href="{{route('fe.search.viewHome', ['keyword' => 'uip'])}}" class="d-block">
+                <a href="{{route('fe.search.saveHome', ['keyword' => 'uip'])}}" class="d-block">
                     <div class="wp-img-thumb-product mb-2">
                         <img loading="lazy" src="{{asset('public/fileUpload/banner/th_uip.jpg')}}" alt="uip" decoding="async">
                     </div>
@@ -108,14 +108,14 @@
         </div>
         <div class="swiper-slide p-1">
             <li class="position-relative">
-                <a href="{{route('fe.search.viewHome', ['keyword' => 'nordisk'])}}" class="d-block">
+                <a href="{{route('fe.search.saveHome', ['keyword' => 'nordisk'])}}" class="d-block">
                     <div class="wp-img-thumb-product mb-2">
                         <img loading="lazy" src="{{asset('public/fileUpload/banner/th_novo_nordisk.jpg')}}" alt="nordisk" decoding="async">
                     </div>
                 </a>
             </li>
             <li class="position-relative">
-                <a href="{{route('fe.search.viewHome', ['keyword' => 'santen'])}}" class="d-block">
+                <a href="{{route('fe.search.saveHome', ['keyword' => 'santen'])}}" class="d-block">
                     <div class="wp-img-thumb-product mb-2">
                         <img loading="lazy" src="{{asset('public/fileUpload/banner/th_santen.jpg')}}" alt="santen" decoding="async">
                     </div>
@@ -124,14 +124,14 @@
         </div>
         <div class="swiper-slide p-1">
             <li class="position-relative">
-                <a href="{{route('fe.search.viewHome', ['keyword' => 'pfizer'])}}" class="d-block">
+                <a href="{{route('fe.search.saveHome', ['keyword' => 'pfizer'])}}" class="d-block">
                     <div class="wp-img-thumb-product mb-2">
                         <img loading="lazy" src="{{asset('public/fileUpload/banner/pfizer.jpg')}}" alt="nordisk" decoding="async">
                     </div>
                 </a>
             </li>
             <li class="position-relative">
-                <a href="{{route('fe.search.viewHome', ['keyword' => 'sanofi'])}}" class="d-block">
+                <a href="{{route('fe.search.saveHome', ['keyword' => 'sanofi'])}}" class="d-block">
                     <div class="wp-img-thumb-product mb-2">
                         <img loading="lazy" src="{{asset('public/fileUpload/banner/sanofi.jpg')}}" alt="santen" decoding="async">
                     </div>

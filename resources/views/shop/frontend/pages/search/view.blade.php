@@ -41,7 +41,7 @@
 @section('content')
 <div>
     <div class="wp-inner">
-        @if($totalResult > 0)
+        @if(isset($totalResult) && $totalResult > 0)
        <div class="title-header-search">Tìm thấy <span class="font-weight-bold">{{$totalResult}}</span> kết quả với từ khóa "<span class="font-weight-bold">{{$keyword}}</span>"</div>
        @else
        <div class="title-header-search">Không tìm thấy kết quả với từ khóa "<span class="font-weight-bold">{{$keyword}}</span>"</div>
@@ -60,6 +60,7 @@
 <div class="cbr py-2">
     <div class="wp-inner">
         <div class="search-result">
+            @include("$moduleName.pages.search.child_view.list_product",['items'=>$itemSearch])
             @if(isset($userSearch) && $userSearch->count() > 0)
                 <div class="search-users mb-3">
                     @foreach($userSearch as $user)
@@ -93,7 +94,7 @@
                     @endforeach
                 </div>
             @endif
-            @include("$moduleName.templates.list_product",['items'=>$itemSearch])
+            
         </div>
     </div>
 </div>
