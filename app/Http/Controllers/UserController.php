@@ -64,7 +64,16 @@ class UserController extends Controller
                     (new UsersModel)->saveItem(['user_id'=>$userShareCodeRef->user_id,'reward_points'=>$userShareCodeRef->reward_points + $pointAdd], ['task' => 'update-item-api']);
                 }
             }
-            (new UsersModel)->saveItem(['user_id'=>$current_user->user_id,'codeRef' => 'T'.$current_user->user_id,'reward_points'=>$pointAdd,'num_import_code_ref'=>$numImportCodeRef], ['task' => 'update-item-api']);
+            (new UsersModel)->saveItem([
+                'user_id'=>$current_user->user_id,
+                'codeRef' => 'T'.$current_user->user_id,
+                'reward_points'=>$pointAdd,
+                'num_import_code_ref'=>$numImportCodeRef,
+                'keyword_search' => trim(implode(' ', array_filter([
+                    trim($current_user->fullname ?? ''),
+                    trim($current_user->phone ?? ''),
+                    trim($current_user->email ?? ''),
+                ])))], ['task' => 'update-item-api']);
             $current_user = UsersModel::where('user_id', $current_user->user_id)->first();
             if (!empty($current_user)){
                 $request->session()->put('user', $current_user);

@@ -87,40 +87,20 @@
             <div id="searchProductPagination" class="mt-3">
                 @include("$moduleName.pages.search.child_view.pagination", ['itemSearch' => $itemSearch])
             </div>
-            @if(isset($userSearch) && $userSearch->count() > 0)
+            @if($userSearch->total() > 0)
                 <div class="search-users mb-3">
-                    @foreach($userSearch as $user)
-                        <a href="{{ $user->linkShop }}"
-                        class="search-user-item d-flex align-items-center mb-2 p-2">
-
-                            <img
-                                src="{{ $user->imgThumb }}"
-                                alt="{{ $user->fullname }}"
-                                class="search-user-avatar mr-3"
-                            >
-
-                            <div class="search-user-info">
-                                <div class="search-user-name">
-                                    {{ $user->fullname }}
-                                </div>
-
-                                @if(!empty($user->phone))
-                                    <div class="search-user-detail">
-                                        SĐT: {{ $user->phone }}
-                                    </div>
-                                @endif
-
-                                @if(!empty($user->address))
-                                    <div class="search-user-detail">
-                                        Địa chỉ: {{ $user->address }}
-                                    </div>
-                                @endif
-                            </div>
-                        </a>
-                    @endforeach
+                    <div id="searchUserList">
+                        @include("$moduleName.pages.search.child_view.list_user", [
+                            'userSearch' => $userSearch
+                        ])
+                    </div>
+                    <div id="searchUserPagination" class="mt-3">
+                        @include("$moduleName.pages.search.child_view.pagination_user", [
+                            'userSearch' => $userSearch
+                        ])
+                    </div>
                 </div>
             @endif
-            
         </div>
     </div>
 </div>
@@ -207,6 +187,75 @@
             return;
         }
         loadSearchPage(page);
+    });
+})();
+(function () {
+    var listContainer = document.getElementById('searchUserList');
+    var paginationContainer = document.getElementById('searchUserPagination');
+    if (!listContainer || !paginationContainer) {
+        return;
+    }
+    var searchUrl = document.getElementById('searchProductList')
+        .getAttribute('data-search-url');
+    var keyword = document.getElementById('searchProductList')
+        .getAttribute('data-keyword');
+    var isLoading = false;
+    function loadUserPage(page) {
+        if (isLoading || !page || page < 1) {
+            return;
+        }
+        isLoading = true;
+        var url = searchUrl
+            + '?keyword=' + encodeURIComponent(keyword)
+            + '&ajax_users=1'
+            + '&user_page=' + encodeURIComponent(page);
+        fetch(url, {
+            method: 'GET',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'application/json'
+            }
+        })
+        .then(function (response) {
+            if (!response.ok) {
+                throw new Error('HTTP error: ' + response.status);
+            }
+
+            return response.json();
+        })
+        .then(function (data) {
+            listContainer.innerHTML = data.html;
+            paginationContainer.innerHTML = data.pagination;
+
+            listContainer.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        })
+        .catch(function (error) {
+            console.error('Lỗi phân trang người dùng:', error);
+        })
+        .finally(function () {
+            isLoading = false;
+        });
+    }
+    paginationContainer.addEventListener('click', function (e) {
+        var link = e.target.closest('[data-user-page]');
+        if (!link) {
+            return;
+        }
+        e.preventDefault();
+        var pageItem = link.closest('.page-item');
+        if (!pageItem ||
+            pageItem.classList.contains('disabled') ||
+            pageItem.classList.contains('active')) {
+            return;
+        }
+        var page = parseInt(link.getAttribute('data-user-page'), 10);
+        if (!page || isNaN(page)) {
+            return;
+        }
+        loadUserPage(page);
     });
 })();
 </script>

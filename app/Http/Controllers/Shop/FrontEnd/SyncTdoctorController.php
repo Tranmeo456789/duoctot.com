@@ -77,6 +77,7 @@ class SyncTdoctorController extends ShopFrontEndController
                         'meta_description' => $user->meta_description,
                         'education_level' => $user->education_level,
                         'experience' => $user->experience,
+                        'keyword_search' => $user->keyword_search,
                     ]);
                     $totalInserted++;
                 }

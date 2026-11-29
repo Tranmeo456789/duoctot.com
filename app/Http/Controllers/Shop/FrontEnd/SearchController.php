@@ -327,6 +327,26 @@ class SearchController extends ShopFrontEndController
             "/"
         );
         $_COOKIE["keywordHistory"] = json_encode($keywordHistory);
+        // AJAX riêng cho phân trang người dùng
+        if ($request->ajax() && $request->input('ajax_users') == 1) {
+            $userPage = max(1, (int) $request->input('user_page', 1));
+            $userSearch = $this->searchUsers($keyword, $userPage);
+            $html = view(
+                $this->pathViewController . 'child_view.list_user',
+                ['userSearch' => $userSearch]
+            )->render();
+            $pagination = view(
+                $this->pathViewController . 'child_view.pagination_user',
+                ['userSearch' => $userSearch]
+            )->render();
+            return response()->json([
+                'html' => $html,
+                'pagination' => $pagination,
+                'currentPage' => $userSearch->currentPage(),
+                'lastPage' => $userSearch->lastPage(),
+                'totalUser' => $userSearch->total()
+            ]);
+        }
         // 2. Tìm sản phẩm - phân trang SQL
         $session = $request->session();
         $page = max(1, (int) $request->input('page', 1));
@@ -376,50 +396,78 @@ class SearchController extends ShopFrontEndController
                 'lastPage' => $itemSearch->lastPage()
             ]);
         }
-        // 3. Tách từ khóa để tìm thêm kết quả gần đúng
-        // Vẫn giữ nguyên $keyword để ưu tiên tìm nguyên cụm trước
-        $words = preg_split('/\s+/u', $keyword);
-        $words = array_values(array_unique(array_filter($words)));
-        // 4. Tìm người dùng theo tên hoặc số điện thoại
-        $userSearch = UsersModel::with('details')
-            ->whereIn('user_type_id', [2, 3, 4, 5, 9])
-            ->where(function ($query) use ($keyword, $words) {
-                // Tìm nguyên cụm từ khóa
-                $query->where('fullname', 'like', '%' . $keyword . '%')
-                    ->orWhere('phone', 'like', '%' . $keyword . '%');
-                // Tìm thêm theo từng từ
-                foreach ($words as $word) {
-                    $query->orWhere('fullname', 'like', '%' . $word . '%');
-                }
+        // Tìm người dùng - chỉ lấy 10 kết quả đầu tiên
+        $userSearch = $this->searchUsers($keyword, 1);
+        // 7. Trả dữ liệu ra giao diện
+        $title = 'Kết quả tìm kiếm';
+        $totalUser = $userSearch->total();
+        $totalResult = $totalProduct + $totalUser;
+        
+        return view(
+            $this->pathViewController . 'view',
+            compact('keyword', 'itemSearch', 'userSearch', 'title','totalResult')
+        );
+    }
+    private function searchUsers($keyword, $page = 1)
+    {
+        // Chuẩn hóa từ khóa FULLTEXT
+        $keyword = strip_tags($keyword);
+        $keyword = preg_replace('/[^\p{L}\p{N}\s]/u', ' ', $keyword);
+        $keyword = trim($keyword);
+        $searchString = collect(preg_split('/\s+/u', $keyword))
+            ->map(function ($word) {
+                return preg_replace('/[+\-<>()~*"@]+/', '', $word);
             })
-            ->get();
-        // 5. Xếp hạng kết quả tìm kiếm
-        $keywordLower = mb_strtolower($keyword, 'UTF-8');
-        $userSearch = $userSearch->map(function ($user) use ($keywordLower, $words) {
-            $fullname = mb_strtolower(trim($user->fullname), 'UTF-8');
-            $matchedWords = 0;
-            foreach ($words as $word) {
-                $wordLower = mb_strtolower($word, 'UTF-8');
-                if (mb_stripos($fullname, $wordLower, 0, 'UTF-8') !== false) {
-                    $matchedWords++;
-                }
-            }
-            // Ưu tiên theo thứ tự:
-            // 1000: Tên khớp chính xác toàn bộ từ khóa
-            // 900: Tên chứa nguyên cụm từ khóa
-            // Sau đó: Tên khớp nhiều từ hơn
-            if ($fullname === $keywordLower) {
-                $user->searchRank = 1000;
-            } elseif (mb_stripos($fullname, $keywordLower, 0, 'UTF-8') !== false) {
-                $user->searchRank = 900;
-            } else {
-                $user->searchRank = $matchedWords;
-            }
-            return $user;
-        })->sortByDesc('searchRank')->take(10)->values();
-        // 6. Chuẩn bị ảnh đại diện, đường dẫn và địa chỉ
-        $userSearch->transform(function ($user) {
-            // Ảnh đại diện
+            ->filter(function ($word) {
+                return mb_strlen($word, 'UTF-8') >= 2;
+            })
+            ->unique()
+            ->map(function ($word) {
+                return '+' . $word . '*';
+            })
+            ->implode(' ');
+        $query = UsersModel::with('details')
+            ->whereIn('user_type_id', [2, 3, 4, 5, 9]);
+        if ($searchString !== '') {
+            // Tạo chuỗi LIKE, cho phép có dấu gạch nối hoặc ký tự xen giữa
+            $likePattern = '%' . implode(
+                '%',
+                preg_split('/\s+/u', $keyword)
+            ) . '%';
+            // FULLTEXT hoặc LIKE đều được phép tìm thấy
+            $query->where(function ($q) use ($searchString, $likePattern) {
+                $q->whereRaw(
+                    'MATCH(keyword_search) AGAINST(? IN BOOLEAN MODE)',
+                    [$searchString]
+                )->orWhere(
+                    'keyword_search',
+                    'LIKE',
+                    $likePattern
+                );
+            });
+            // Ưu tiên kết quả khớp cụm từ theo thứ tự
+            $query->orderByRaw(
+                'CASE WHEN keyword_search LIKE ? THEN 0 ELSE 1 END',
+                [$likePattern]
+            );
+            // Tiếp tục ưu tiên điểm FULLTEXT
+            $query->orderByRaw(
+                'MATCH(keyword_search) AGAINST(? IN BOOLEAN MODE) DESC',
+                [$searchString]
+            );
+        } else {
+            $query->whereRaw('1 = 0');
+        }
+        $query->orderBy('user_id', 'DESC');
+        // SQL chỉ lấy 10 người dùng mỗi trang
+        $userSearch = $query->paginate(
+            10,
+            ['*'],
+            'user_page',
+            max(1, (int) $page)
+        );
+        // Giữ nguyên cách tạo ảnh, link và địa chỉ
+        $userSearch->getCollection()->transform(function ($user) {
             if (!empty($user['details']['image'])) {
                 $user->imgThumb = route('home') . '/public' . $user['details']['image'];
             } else {
@@ -438,21 +486,11 @@ class SearchController extends ShopFrontEndController
                 }
                 $user->imgThumb = route('home') . $imageSrc;
             }
-            // Đường dẫn trang nhà thuốc/người dùng
             $user->linkShop = route('fe.product.drugstore', $user['slug']);
-            // Địa chỉ giống cách xây dựng trong listDrugstore()
             $user->address = $this->buildAddress($user['details'] ?? null);
             return $user;
         });
-        // 7. Trả dữ liệu ra giao diện
-        $title = 'Kết quả tìm kiếm';
-        $totalUser = isset($userSearch) ? $userSearch->count() : 0;
-        $totalResult = $totalProduct + $totalUser;
-        
-        return view(
-            $this->pathViewController . 'view',
-            compact('keyword', 'itemSearch', 'userSearch', 'title','totalResult')
-        );
+        return $userSearch;
     }
     private function buildAddress($details)
     {
