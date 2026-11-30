@@ -87,7 +87,7 @@
             <div id="searchProductPagination" class="mt-3">
                 @include("$moduleName.pages.search.child_view.pagination", ['itemSearch' => $itemSearch])
             </div>
-            @if($userSearch->total() > 0)
+            @if(isset($userSearch) && $userSearch && $userSearch->total() > 0)
                 <div class="search-users mb-3">
                     <div id="searchUserList">
                         @include("$moduleName.pages.search.child_view.list_user", [
