@@ -65,7 +65,7 @@ class OrderController extends ShopFrontEndController
         $data = $request->all();
         $params['id']=intval($request->id);
         $order_detail=$this->model->getItem($params, ['task' => 'get-item-frontend']);
-        $info_buyer=json_decode($order_detail['buyer'], true);
+        $info_buyer = json_decode($order_detail['buyer'] ?? '', true) ?: [];
         $address='';
         if($order_detail->delivery_method ==1){
             $warehouse_id=$order_detail['pharmacy']['warehouse_id'];
@@ -81,7 +81,7 @@ class OrderController extends ShopFrontEndController
     }
     public function detailPage($code){
         $order_detail=$this->model->getItem(['code_order'=>$code], ['task' => 'get-item-frontend-code']);
-        $info_buyer=json_decode($order_detail['buyer'], true);
+        $info_buyer = json_decode($order_detail['buyer'] ?? '', true) ?: [];
         $address='';
         if($order_detail->delivery_method ==1){
             $warehouse_id=$order_detail['pharmacy']['warehouse_id'];

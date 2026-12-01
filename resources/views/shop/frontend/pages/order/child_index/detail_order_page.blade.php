@@ -12,8 +12,8 @@ $status_order=[
 ];
 
 $statusControlOrderValue = array_combine(array_keys(config("myconfig.template.column.status_control")),array_column(config("myconfig.template.column.status_control"),'name'));
-$info_buyer=json_decode($order_detail['buyer'], true);
-$ngayDatHang = MyFunction::formatDateFrontend($order_detail['created_at']);
+$info_buyer = json_decode($order_detail['buyer'] ?? '', true) ?: [];
+$ngayDatHang = MyFunction::formatDateFrontend($order_detail['created_at'])??'';
 foreach($status_order as $value){
 if($value['slug']==$order_detail['status_order']){
 $indexCurent=$value['temp'];
@@ -47,7 +47,7 @@ $codeOrder=$order_detail['code_order'];
                         <div class="stepper-circle">
                             <div class="{{$item['slug']==$order_detail['status_order']?'stepper-circle-icon':''}} {{$item['temp'] < $indexCurent?'stepper-circle-icon-old':''}}"></div>
                         </div>
-                        <div class="stepper-label ml-2">{{$item['name']}}</div>
+                        <div class="stepper-label ml-2">{{$item['name']??''}}</div>
                     </div>
                 </li>
                 @endforeach
@@ -61,15 +61,15 @@ $codeOrder=$order_detail['code_order'];
                 <tbody>
                     <tr class="bb_order">
                         <td style="width: 30%">Số đơn hàng</td>
-                        <td style="width: 70%" class='name text-info'>{{$order_detail['code_order']}}</td>
+                        <td style="width: 70%" class='name text-info'>{{$order_detail['code_order']??''}}</td>
                     </tr>
                     <tr class="bb_order">
                         <td style="width: 30%">Họ và tên</td>
-                        <td style="width: 70%" class='name'>{{$info_buyer['fullname']}}</td>
+                        <td style="width: 70%" class='name'>{{$info_buyer['fullname']??''}}</td>
                     </tr>
                     <tr class="bb_order pb-1">
                         <td style="width: 30%">Số điện thoại người đặt</td>
-                        <td style="width: 70%" class='name'>{{$info_buyer['phone']}}</td>
+                        <td style="width: 70%" class='name'>{{$info_buyer['phone']??''}}</td>
                     </tr>
                 </tbody>
             </table>
@@ -82,15 +82,15 @@ $codeOrder=$order_detail['code_order'];
                 <tbody>
                     <tr class="bb_order">
                         <td style="width: 30%">Họ và tên người nhận</td>
-                        <td style="width: 70%">{{$info_buyer['fullname']}}</td>
+                        <td style="width: 70%">{{$info_buyer['fullname']??''}}</td>
                     </tr>
                     <tr class="bb_order">
                         <td style="width: 30%">Số điện thoại người nhận</td>
-                        <td style="width: 70%" class='name'>{{$info_buyer['phone']}}</td>
+                        <td style="width: 70%" class='name'>{{$info_buyer['phone']??''}}</td>
                     </tr>
                     <tr class="bb_order pb-1">
                         <td style="width: 30%">Nhận hàng tại</td>
-                        <td style="width: 70%" class='name'>{{$address}}</td>
+                        <td style="width: 70%" class='name'>{{$address??''}}</td>
                     </tr>
                     <tr class="bb_order pb-1">
                         <td style="width: 30%">Phương thức thanh toán</td>

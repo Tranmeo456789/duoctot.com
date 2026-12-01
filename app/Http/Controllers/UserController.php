@@ -33,8 +33,14 @@ class UserController extends Controller
     }
     public function register(MainRequest $request)
     {
-        if (!$request->ajax())  return redirect()->route('errors/notfound');
-
+        if (!$request->ajax()) {
+            return response()->json([
+                'status' => 400,
+                'success' => false,
+                'data' => [],
+                'message' => 'Yêu cầu không hợp lệ'
+            ], 400);
+        }
         if (isset($request->validator) && $request->validator->fails()) {
             return response()->json([
                 'status' => 200,
@@ -96,9 +102,13 @@ class UserController extends Controller
                 ], 200);
             }
         }
-        return redirect()->route('errors/notfound');
+        return response()->json([
+            'status' => 400,
+            'success' => false,
+            'data' => [],
+            'message' => 'Phương thức yêu cầu không hợp lệ'
+        ], 400);
     }
-
     public function login(MainRequest $request)
     {
         if (!$request->ajax())  return redirect()->route('errors/notfound');
