@@ -20,6 +20,7 @@
     <meta name="twitter:image" content="{{ asset($imageItem) }}" />
     <meta name="keywords" content="{{ $metaKeywords }}">
     <meta name="google-site-verification" content="SF3DQyzJn3obwShXlf3gfh6NC1HX20ronORFCHD5y8g" />
+    <meta name="refresh-csrf-url" content="{{ route('refresh.csrf') }}">
     <title>{{$title}}</title>
     <link rel="icon" href="{{ asset('images/shop/logo-favicon.png') }}" type="image/png">
     @include('shop.frontend.block.head')

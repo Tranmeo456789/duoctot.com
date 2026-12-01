@@ -35,6 +35,12 @@ Route::get('/kiem-tra-email', 'UserController@isunique')->name('user.isunique');
 //     \UniSharp\LaravelFilemanager\Lfm::routes();
 // });
 
+Route::get('/refresh-csrf-token', function (\Illuminate\Http\Request $request) {
+    return response()->json([
+        'token' => csrf_token()
+    ])->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+})->name('refresh.csrf');
+
 Route::get('district/get-list', 'Shop\BackEnd\DistrictController@getListByParentID')->name('district.getListByParentID');
 Route::get('ward/get-list', 'Shop\BackEnd\WardController@getListByParentID')->name('ward.getListByParentID');
 

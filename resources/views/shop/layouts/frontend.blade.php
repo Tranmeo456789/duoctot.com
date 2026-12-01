@@ -10,6 +10,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="refresh-csrf-url" content="{{ route('refresh.csrf') }}">
     <meta name="description" content="{{ $description }}">
     <meta name="keywords" content="{{ $metaKeywords }}">
     <meta name="google-site-verification" content="SF3DQyzJn3obwShXlf3gfh6NC1HX20ronORFCHD5y8g" />

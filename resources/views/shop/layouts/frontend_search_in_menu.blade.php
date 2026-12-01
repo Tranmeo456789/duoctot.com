@@ -10,6 +10,7 @@ $title = $title ?? 'DƯỢC TỐT là Nền tảng kết nối y dược nhà th
     <meta name="google-site-verification" content="SF3DQyzJn3obwShXlf3gfh6NC1HX20ronORFCHD5y8g" />
     <title>{{$title}}</title>
     <link rel="icon" href="{{ asset('images/shop/logo-favicon.png') }}" type="image/png">
+    <meta name="refresh-csrf-url" content="{{ route('refresh.csrf') }}">
     @include('shop.frontend.block.head')
     @yield('headadd')
 </head>

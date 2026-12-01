@@ -18,17 +18,42 @@ $(document).ready(function() {
         $('#fixscreen-respon').css("display", "none");
     });
     $('.btn-login').click(function() {
-        $('.form-login').css("display", "block");
-        $('.black-screen').css("display", "block");
-        $('.wp-content-login').css("display", "block");
-        $('.wp-content-register').css("display", "none");
-        $('.wp-content-forgetpw').css("display", "none");
-        $('.titlek').removeClass("active-formkn");
-        $('.titlen').addClass("active-formkn");
-        $('#container').addClass("fixed-hbd");
-        $('body,html').stop().animate({ scrollTop: 0 }, 0);
+        var $btn = $(this);
+        if ($btn.data('loading')) return;
+        $btn.data('loading', true);
+        $.ajax({
+            url: $('meta[name="refresh-csrf-url"]').attr('content'),
+            method: 'GET',
+            cache: false,
+            dataType: 'json',
+            success: function(response) {
+                if (!response.token) {
+                    console.error('Không lấy được CSRF Token');
+                    return;
+                }
+                // Cập nhật CSRF Token
+                $('.user-login input[name="_token"]').val(response.token);
+                // Hiển thị Popup đăng nhập
+                $('.form-login').css("display", "block");
+                $('.black-screen').css("display", "block");
+                $('.wp-content-login').css("display", "block");
+                $('.wp-content-register').css("display", "none");
+                $('.wp-content-forgetpw').css("display", "none");
+                $('.titlek').removeClass("active-formkn");
+                $('.titlen').addClass("active-formkn");
+                $('#container').addClass("fixed-hbd");
+                $('body,html').stop().animate({
+                    scrollTop: 0
+                }, 0);
+            },
+            error: function(xhr) {
+                console.error('Lỗi lấy CSRF Token:', xhr.status);
+            },
+            complete: function() {
+                $btn.data('loading', false);
+            }
+        });
     });
-
     $('.btn-login-res').click(function() {
         $('#head-body-respon').removeClass("slider");
         $('.form-login').css("display", "block");

@@ -405,7 +405,7 @@ $contactFormat=MyFunction::formatPhoneNumber($contact);
                         <span class="lead font-weight-bold pl-2">5</span>
                     </div>
                     @php
-                        $arrIdProductNoKeDon = [12148];
+                        $arrIdProductNoKeDon = [12147,12148];
                     @endphp
                     @if(!in_array($item['id'], $arrIdProductNoKeDon))
                         <div style="font-size: 14px; color: #e41717;" class="mb-3">
