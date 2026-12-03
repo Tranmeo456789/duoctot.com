@@ -18,41 +18,15 @@ $(document).ready(function() {
         $('#fixscreen-respon').css("display", "none");
     });
     $('.btn-login').click(function() {
-        var $btn = $(this);
-        if ($btn.data('loading')) return;
-        $btn.data('loading', true);
-        $.ajax({
-            url: $('meta[name="refresh-csrf-url"]').attr('content'),
-            method: 'GET',
-            cache: false,
-            dataType: 'json',
-            success: function(response) {
-                if (!response.token) {
-                    console.error('Không lấy được CSRF Token');
-                    return;
-                }
-                // Cập nhật CSRF Token
-                $('.user-login input[name="_token"]').val(response.token);
-                // Hiển thị Popup đăng nhập
-                $('.form-login').css("display", "block");
-                $('.black-screen').css("display", "block");
-                $('.wp-content-login').css("display", "block");
-                $('.wp-content-register').css("display", "none");
-                $('.wp-content-forgetpw').css("display", "none");
-                $('.titlek').removeClass("active-formkn");
-                $('.titlen').addClass("active-formkn");
-                $('#container').addClass("fixed-hbd");
-                $('body,html').stop().animate({
-                    scrollTop: 0
-                }, 0);
-            },
-            error: function(xhr) {
-                console.error('Lỗi lấy CSRF Token:', xhr.status);
-            },
-            complete: function() {
-                $btn.data('loading', false);
-            }
-        });
+        $('.form-login').css("display", "block");
+        $('.black-screen').css("display", "block");
+        $('.wp-content-login').css("display", "block");
+        $('.wp-content-register').css("display", "none");
+        $('.wp-content-forgetpw').css("display", "none");
+        $('.titlek').removeClass("active-formkn");
+        $('.titlen').addClass("active-formkn");
+        $('#container').addClass("fixed-hbd");
+        $('body,html').stop().animate({scrollTop: 0}, 0);
     });
     $('.btn-login-res').click(function() {
         $('#head-body-respon').removeClass("slider");
@@ -714,12 +688,12 @@ $(document).ready(function () {
         rules: {
             email: {
                 required: true,
-                checkPhoneOrEmail: true,
+                checkPhoneOrEmail: true
             },
             password: {
                 required: true,
                 minlength: 6
-            },
+            }
         },
         messages: {
             email: {
@@ -729,48 +703,67 @@ $(document).ready(function () {
             password: {
                 required: "Bạn cần nhập mật khẩu",
                 minlength: "Mật khẩu tối thiểu 6 ký tự"
-            },
-        },
-        errorPlacement: function (error, element) {
-            error.addClass("invalid-feedback");
-            element.closest(".input-group").addClass('has-error');
-            if (element.prop("type") === "checkbox") {
-                error.insertAfter(element.next("label"));
-            } else {
-                error.insertAfter(element.closest(".input-group"));
             }
         },
-        highlight: function (element, errorClass, validClass) {
-            $(element).addClass("is-invalid").removeClass("is-valid");
+        errorPlacement: function (e, t) {
+            e.addClass("invalid-feedback");
+            t.closest(".input-group").addClass("has-error");
+
+            if (t.prop("type") === "checkbox") {
+                e.insertAfter(t.next("label"));
+            } else {
+                e.insertAfter(t.closest(".input-group"));
+            }
         },
-        unhighlight: function (element, errorClass, validClass) {
-            $(element).addClass("is-valid").removeClass("is-invalid");
-            $(element).closest(".input-group").removeClass('has-error');
+        highlight: function (e, t, n) {
+            $(e).addClass("is-invalid").removeClass("is-valid");
         },
-        submitHandler: function (form) {
-            startRotateEffect();  
+        unhighlight: function (e, t, n) {
+            $(e).addClass("is-valid").removeClass("is-invalid");
+            $(e).closest(".input-group").removeClass("has-error");
+        },
+        submitHandler: function (n) {
+            var r = $(n);
+            var a = $('meta[name="refresh-csrf-url"]').attr("content");
+            if (!a) {
+                alert("Không tìm thấy URL làm mới CSRF Token");
+                return false;
+            }
             $.ajax({
-                url: form.action,
-                method: form.method,
-                data: $(form).serialize(),
-                success: function (response) {        
-                    if (response.success) {
-                         $(".loading-text").text("Đang đăng nhập...");
-                        //window.location.href = response.redirect_url;
-                        location.reload();
+                url: a,
+                method: "GET",
+                cache: false,
+                dataType: "json",
+                success: function (a) {
+                    if (a.token) {
+                        r.find('input[name="_token"]').val(a.token);
+                        e();
+                        $.ajax({
+                            url: n.action,
+                            method: n.method,
+                            data: r.serialize(),
+                            success: function (e) {
+                                if (e.success) {
+                                    $(".loading-text").text("Đang đăng nhập...");
+                                    location.reload();
+                                } else if (e.errors && e.errors.authentication) {
+                                    t();
+                                    alert(e.errors.authentication);
+                                }
+                            },
+                            error: function (e) {
+                                t();
+                            }
+                        });
                     } else {
-                        if (response.errors && response.errors.authentication) {
-                            stopRotateEffect();
-                            alert(response.errors.authentication);
-                        } else {
-                            // Xử lý lỗi khác nếu cần
-                        }
+                        alert("Không lấy được CSRF Token");
                     }
                 },
-                error: function (error) {
-                    stopRotateEffect(); 
+                error: function (e) {
+                    alert("Không thể làm mới phiên đăng nhập. Vui lòng thử lại.");
                 }
             });
+            return false;
         }
     });
     $(".order-complete").validate({
@@ -862,25 +855,48 @@ $(document).ready(function () {
             $(element).addClass("is-valid").removeClass("is-invalid");
             $(element).closest(".wp-input").removeClass('has-error');
         },
-        submitHandler: function (form) {
+        submitHandler: function (n) {
+            var $form = $(n);
+            var refreshUrl = $('meta[name="refresh-csrf-url"]').attr('content');
             $(".loading-text").text("Đang đặt hàng...");
-            startRotateEffect();
+            e();
+            if (!refreshUrl) {
+                t();
+                alert("Không thể làm mới phiên đặt hàng. Vui lòng tải lại trang.");
+                return false;
+            }
             $.ajax({
-                url: form.action,
-                method: form.method,
-                data: $(form).serialize(),
-                success: function (response) {
-                    if (response.fail === false) {
-                        window.location.href = response.redirect_url;
-                    } else {
-                        stopRotateEffect();
-                        alert('Kiểm tra lại thông tin, vui lòng thử lại');
+                url: refreshUrl,
+                method: "GET",
+                cache: false,
+                dataType: "json",
+                success: function (tokenResponse) {
+                    if (!tokenResponse.token) {
+                        t();
+                        alert("Không lấy được mã xác thực. Vui lòng thử lại.");
+                        return;
                     }
+                    $form.find('input[name="_token"]').val(tokenResponse.token);
+                    $.ajax({
+                        url: n.action,
+                        method: n.method,
+                        data: $form.serialize(),
+                        success: function (response) {
+                            !1 === response.fail
+                                ? window.location.href = response.redirect_url
+                                : (t(), alert("Kiểm tra lại thông tin, vui lòng thử lại"));
+                        },
+                        error: function () {
+                            t();
+                        }
+                    });
                 },
-                error: function (error) {
-                    stopRotateEffect(); // Xử lý lỗi AJAX nếu cần
+                error: function () {
+                    t();
+                    alert("Không thể làm mới phiên đặt hàng. Vui lòng thử lại.");
                 }
             });
+            return false;
         }
     });
     $(".form-main-prescrip").validate({
