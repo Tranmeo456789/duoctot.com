@@ -188,4 +188,10 @@ class PostController extends ShopFrontEndController
             'title' => $title,
         ]);
     }
+    public function Bruchure(){
+        $title="Bruchure";
+        return view($this->pathViewController . 'bruchure',[
+            'title' => $title,
+        ]);
+    }
 }
