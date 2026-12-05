@@ -647,7 +647,6 @@ $(document).ready(function () {
             },
         },
         errorPlacement: function (error, element) {
-            // Add the `invalid-feedback` class to the error element
             error.addClass("invalid-feedback");
             element.closest(".input-group").addClass('has-error');
             if (element.prop("type") === "checkbox") {
@@ -664,22 +663,33 @@ $(document).ready(function () {
             $(element).closest(".input-group").removeClass('has-error');
         },
         submitHandler: function (form) {
-            startRotateEffect();
             $.ajax({
-                url: form.action,
-                method: form.method,
-                data: $(form).serialize(),
-                success: function (response) {
-                    if (response.success) {
-                        $(".loading-text").text("Đang đăng ký...");
-                        alert('Đăng ký thành công!');
-                       //window.location.href = response.redirect_url;
-                        //location.reload();
-                        window.location.replace(window.location.pathname);
-                    } else {
-                        stopRotateEffect();
-                        alert('Kiểm tra lại thông tin đã tồn tại, vui lòng thử lại');
-                    }
+                url: $('meta[name="refresh-csrf-url"]').attr('content'),
+                method: 'GET',
+                cache: false,
+                success: function (csrfResponse) {
+                    $(form).find('input[name="_token"]').val(csrfResponse.token);
+                    e();
+                    $.ajax({
+                        url: form.action,
+                        method: form.method,
+                        data: $(form).serialize(),
+                        success: function (response) {
+                            if (response.success) {
+                                $(".loading-text").text("Đang đăng ký...");
+                                alert('Đăng ký thành công!');
+                                //window.location.href = response.redirect_url;
+                                //location.reload();
+                                window.location.replace(window.location.pathname);
+                            } else {
+                                t();
+                                alert('Kiểm tra lại thông tin đã tồn tại, vui lòng thử lại');
+                            }
+                        }
+                    });
+                },
+                error: function () {
+                    alert('Không thể làm mới CSRF token, vui lòng thử lại!');
                 }
             });
         }

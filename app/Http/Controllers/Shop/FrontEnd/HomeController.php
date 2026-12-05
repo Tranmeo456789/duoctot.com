@@ -501,16 +501,16 @@ class HomeController extends ShopFrontEndController
     }
     public function pageRiengChoBan(Request $request) {
         if ($request->session()->has('user')) {
-            $title = 'Riêng cho bạn | Duoctot.com';
             $user = $request->session()->get('user');
             $userId = $user['user_id'] ?? null;
-            $userInfo=UsersModel::where('user_id', $userId)->first();
-            $userDetails= $userInfo->details;
-            $slug=$userDetails['slug'];
+            $userInfo = UsersModel::where('user_id', $userId)->first();
+            if (!$userInfo || empty($userInfo->details) || !is_array($userInfo->details) || empty($userInfo->details['slug'])) {
+                return redirect('/');
+            }
+            $slug = $userInfo->details['slug'];
             return redirect()->route('fe.product.drugstore', ['slug' => $slug]);
-        } else {
-            return view('shop.frontend.pages.error.vui_long_dang_nhap');
         }
+        return redirect('/');
     }
     public function pageDanhSachDonMua(Request $request) {
         if ($request->session()->has('user')) {
