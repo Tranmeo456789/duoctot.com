@@ -67,7 +67,7 @@ class OrderController extends ShopFrontEndController
         $order_detail=$this->model->getItem($params, ['task' => 'get-item-frontend']);
         $info_buyer = json_decode($order_detail['buyer'] ?? '', true) ?: [];
         $address='';
-        if($order_detail->delivery_method ==1){
+        if(isset($order_detail->delivery_method) && $order_detail->delivery_method == 1){
             $warehouse_id=$order_detail['pharmacy']['warehouse_id'];
             $address=(new WarehouseModel())->getItem(['id'=>$warehouse_id],['task' => 'get-item-of-id'])->address;
         }else{
@@ -83,7 +83,7 @@ class OrderController extends ShopFrontEndController
         $order_detail=$this->model->getItem(['code_order'=>$code], ['task' => 'get-item-frontend-code']);
         $info_buyer = json_decode($order_detail['buyer'] ?? '', true) ?: [];
         $address='';
-        if($order_detail->delivery_method ==1){
+        if(isset($order_detail->delivery_method) && $order_detail->delivery_method == 1){
             $warehouse_id=$order_detail['pharmacy']['warehouse_id'];
             $address=(new WarehouseModel())->getItem(['id'=>$warehouse_id],['task' => 'get-item-of-id'])->address;
         }else{
