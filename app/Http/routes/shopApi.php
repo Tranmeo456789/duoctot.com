@@ -100,6 +100,8 @@ Route::group(['prefix' => $prefixShopApi,'namespace' => 'Shop\Api','middleware' 
         Route::get('getListPost', ['uses' => $controller . 'getListPost']);
         Route::get('detailPost', ['uses' => $controller . 'detailPost']);
         Route::get('getListBannerPageHome', ['uses' => $controller . 'getListBannerPageHome']);
+        Route::post('savePost', ['uses' => $controller . 'savePost']);
+        Route::post('updatePost', ['uses' => $controller . 'updatePost']);
     });
     $prefix         = 'message';
     $controllerName = 'message';

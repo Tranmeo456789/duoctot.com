@@ -86,7 +86,7 @@ class PostModel extends BackEndModel
             }
         }
         if ($options['task'] == "frontend-list-items-api") {
-            $query = $this::with('catPost')->select('id','title','image','cat_post_id','created_at', 'updated_at','status_post')
+            $query = $this::with('catPost')->select('id','title','image','cat_post_id','created_at', 'updated_at','status_post','slug','meta_keywords','description','title_short')
             ->where('status_post','da_duyet');
             if (isset($params['group_id'])){
                 $query->whereIn('id',$params['group_id']);
