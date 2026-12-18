@@ -1785,6 +1785,7 @@ $(document).on('click', '.submit-comment', function(event) {
     var url = $(this).attr("data-url");
     var productId = $(this).attr("data-product");
     var shopId = $(this).attr("data-shop");
+    var postId = $(this).attr("data-post");
     var userId = $(this).attr("data-user");
     var parentid = $(this).attr("data-parentid");
     var _token = $('input[name="_token"]').val();
@@ -1795,8 +1796,13 @@ $(document).on('click', '.submit-comment', function(event) {
     }
     formData.append('_token', _token);
     formData.append('userId', userId);
-    formData.append('productId', productId);
-    formData.append('shopId', shopId);
+    if (postId) {
+        formData.append('postId', postId);
+    } else if (productId) {
+        formData.append('productId', productId);
+    } else {
+        formData.append('shopId', shopId);
+    }
     formData.append('content', content);
     formData.append('fullname', fullname);
     formData.append('phone', phone);
@@ -1811,10 +1817,18 @@ $(document).on('click', '.submit-comment', function(event) {
         contentType: false,  
         success: function(data) {
             location.reload();
-            if (rating && rating !== null) {
-                $('.content-rating-product').html(data);
+            if (postId) {
+                if (rating && rating !== 'null') {
+                    $('.content-rating-post').html(data);
+                } else {
+                    $('.content-comment-post').html(data);
+                }
             } else {
-                $('.content-comment-product').html(data);
+                if (rating && rating !== 'null') {
+                    $('.content-rating-product').html(data);
+                } else {
+                    $('.content-comment-product').html(data);
+                }
             }
         }
     });

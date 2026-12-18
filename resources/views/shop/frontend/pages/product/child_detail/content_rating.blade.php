@@ -1,3 +1,7 @@
+@php
+    $averageRating = $averageRating ?? 0;
+    $ratingPercentages = $ratingPercentages ?? [5 => 0, 4 => 0, 3 => 0, 2 => 0, 1 => 0];
+@endphp
 <div class="title-rating">Đánh Giá & Nhận Xét</div>
 <div class="average-rating">
     <div class="d-flex justify-content-between flex-wrap">

@@ -1052,9 +1052,13 @@ class ProductController extends ShopFrontEndController
             } else {
                 $ratingProduct = (new CommentModel)->listItems(['product_id' => $params['product_id'], 'rating' => 1], ['task' => 'list-items-frontend']);
                 $item['id'] = $params['product_id'];
+                $averageRating = (new CommentModel)->averageRating(['product_id' => $params['product_id']], ['task' => 'rating-star-average']) ?? 0;
+                $ratingPercentages = (new CommentModel)->ratingPercentages(['product_id' => $params['product_id']], ['task' => 'rating-percentage-star']) ?? [];
                 return view("$this->moduleName.pages.product.child_detail.content_rating", [
                     'ratingProduct' => $ratingProduct,
-                    'item' => $item
+                    'item' => $item,
+                    'averageRating' => $averageRating,
+                    'ratingPercentages' => $ratingPercentages
                 ]);
             }
         } else {

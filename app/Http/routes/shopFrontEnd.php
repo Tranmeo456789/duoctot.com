@@ -44,7 +44,8 @@ Route::group(['prefix' => $prefixShopFrontend,'namespace' => 'Shop\FrontEnd'], f
     Route::get('/danh-muc-tin-tuc/{slug}','PostController@listPostOfCat')->name('fe.post.listPostOfCat');
     Route::get('/tin-tuc/{slug}.html','PostController@detail')->name('fe.post.detail');
     Route::get('/tin-tuc/webview/{slug}.html','PostController@detail_webview')->name('fe.post.detail.webview');
-
+    Route::post('/them-comment-post','PostController@addCommentPost')->name('fe.post.addCommentPost');
+    
     Route::post('/hoan-tat-dat-hang','OrderController@completed')->name('fe.order.completed');
     Route::get('/dat-hang/thanh-cong/{code}','OrderController@success')->name('fe.order.success');
     Route::get('/don-hang-cua-toi','OrderController@list')->name('fe.order.list');

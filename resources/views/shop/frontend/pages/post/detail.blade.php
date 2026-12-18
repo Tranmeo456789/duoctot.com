@@ -274,6 +274,9 @@ $timePost = MyFunction::formatDateLongTime($item['created_at']);
             @endif
         </div>
     </div>
+    <div class="comment-post content-rating-post mb-3">
+        @include("$moduleName.pages.post.child_detail.comment_rating_post")
+    </div>
     @if(!empty($listItemRelate))
     @include("$moduleName.templates.box_title_product",['title' => 'Tin liên quan','img'=>'mat.png'])
     <div class="mb-2">

@@ -24,19 +24,32 @@ class CommentModel extends BackEndModel
                             ->paginate($params['pagination']['totalItemsPerPage']);
         }
         if($options['task'] == "list-items-frontend") {
-            $query = $this::select('id','user_id','product_id','shop_id','fullname','phone','email','parent_id','content','rating','albumImage','albumImageHash','created_by', 'created_at', 'updated_at');
+            $query = $this::select('id','user_id','product_id','shop_id','post_id','fullname','phone','email','parent_id','content','rating','albumImage','albumImageHash','created_by', 'created_at', 'updated_at');
             if (isset($params['product_id'])) {
                 $query->where('product_id', $params['product_id']);
             }
             if (isset($params['shop_id'])) {
                 $query->where('shop_id', $params['shop_id']);
             }
+            if (isset($params['post_id'])) {
+                $query->where('post_id', $params['post_id']);
+            }
             if (isset($params['rating'])) {
-                $query->whereNotNull('rating')->where('rating', '!=', '');
-            }else {
-                $query->where(function($q) {
+                if (isset($params['post_id'])) {
+                    $query->where(function ($q) {
+                        $q->where(function ($sub) {
+                            $sub->whereNotNull('rating')
+                                ->where('rating', '!=', '');
+                        })->orWhere('parent_id', '!=', 0);
+                    });
+                } else {
+                    $query->whereNotNull('rating')
+                        ->where('rating', '!=', '');
+                }
+            } else {
+                $query->where(function ($q) {
                     $q->whereNull('rating')
-                      ->orWhere('rating', '');
+                        ->orWhere('rating', '');
                 });
             }
             $result =  $query->get();
@@ -125,6 +138,9 @@ class CommentModel extends BackEndModel
             if (isset($params['shop_id'])) {
                 $query->where('shop_id', $params['shop_id']);
             }
+            if (isset($params['post_id'])) {
+                $query->where('post_id', $params['post_id']);
+            }
             $comments = $query->whereIn('rating', [1, 2, 3, 4, 5])->get();
             $totalRatings = $comments->count();
             $totalRatingSum = $comments->sum('rating');
@@ -143,6 +159,9 @@ class CommentModel extends BackEndModel
             }
             if (isset($params['shop_id'])) {
                 $query->where('shop_id', $params['shop_id']);
+            }
+            if (isset($params['post_id'])) {
+                $query->where('post_id', $params['post_id']);
             }
             $ratingsCount = $query->whereIn('rating', [1, 2, 3, 4, 5])
                                  ->groupBy('rating')

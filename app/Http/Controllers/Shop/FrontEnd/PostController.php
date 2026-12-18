@@ -7,6 +7,7 @@ use App\Http\Requests;
 use App\Http\Controllers\Controller;
 use App\Model\Shop\CatalogModel;
 use App\Model\Shop\UsersModel;
+use App\Model\Shop\CommentModel;
 use App\Http\Controllers\Shop\FrontEnd\ShopFrontEndController;
 use App\Model\Shop\PostModel as MainModel;
 use App\Model\Shop\CustomerFeedBackModel;
@@ -133,13 +134,31 @@ class PostController extends ShopFrontEndController
                 }
             }
         }
+        // Đánh giá bài viết
+        $ratingPost = (new CommentModel)->listItems(
+            ['post_id' => $item['id'], 'rating' => 1],
+            ['task' => 'list-items-frontend']
+        );
+        // Điểm đánh giá trung bình
+        $averageRating = (new CommentModel)->averageRating(
+            ['post_id' => $item['id']],
+            ['task' => 'rating-star-average']
+        ) ?? 0;
+        // Tỷ lệ đánh giá theo số sao
+        $ratingPercentages = (new CommentModel)->ratingPercentages(
+            ['post_id' => $item['id']],
+            ['task' => 'rating-percentage-star']
+        ) ?? [];
         $imageThumb = route('home') . '/public' . $item['image'] ?? 'https://duoctot.com/images/shop/logo_duoctot.jpg';
         return view($this->pathViewController . 'detail',
             [
                 'item' => $item,
                 'listItemRelate' => $listItemRelate,            
                 'approver' => $approver,            
-                'imageThumb' => $imageThumb,            
+                'imageThumb' => $imageThumb,
+                'ratingPost' => $ratingPost,
+                'averageRating' => $averageRating,
+                'ratingPercentages' => $ratingPercentages         
             ]
         );
     }
@@ -193,5 +212,34 @@ class PostController extends ShopFrontEndController
         return view($this->pathViewController . 'bruchure',[
             'title' => $title,
         ]);
+    }
+    public function addCommentPost(Request $request)
+    {
+        $params = [];
+        $params['user_id'] = $request->input('userId');
+        $params['post_id'] = $request->input('postId');
+        $params['content'] = $request->input('content');
+        $params['fullname'] = $request->input('fullname');
+        $params['phone'] = $request->input('phone');
+        $params['parent_id'] = $request->input('parentid');
+        $params['rating'] = $request->input('rating') ?? null;
+        $params['albumImage'] = $request->file('albumImage') ?? null;
+        (new CommentModel)->saveItem($params, ['task' => 'add-item']);
+        $ratingPost = (new CommentModel)->listItems(
+            ['post_id' => $params['post_id'], 'rating' => 1],
+            ['task' => 'list-items-frontend']
+        );
+        $averageRating = (new CommentModel)->averageRating(
+            ['post_id' => $params['post_id']],
+            ['task' => 'rating-star-average']
+        ) ?? 0;
+        $ratingPercentages = (new CommentModel)->ratingPercentages(
+            ['post_id' => $params['post_id']],
+            ['task' => 'rating-percentage-star']
+        ) ?? [];
+        return view(
+            "$this->moduleName.pages.post.child_detail.content_rating_post",
+            compact('ratingPost', 'averageRating', 'ratingPercentages')
+        );
     }
 }
