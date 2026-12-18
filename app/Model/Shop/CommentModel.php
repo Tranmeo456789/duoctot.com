@@ -52,7 +52,7 @@ class CommentModel extends BackEndModel
                         ->orWhere('rating', '');
                 });
             }
-            $result =  $query->get();
+            $result =  $query->orderBy('created_at', 'DESC')->get();
             $result = self::buildTree($result);
         }
         if($options['task'] == "list-items-api") {
