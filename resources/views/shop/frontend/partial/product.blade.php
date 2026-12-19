@@ -1,3 +1,17 @@
+@php
+    $priceOldList = [
+        12293 => 68000,
+        12294 => 68000,
+        12295 => 108000,
+        12296 => 168000,
+        12297 => 118000,
+        12298 => 118000,
+        12299 => 168000,
+        12300 => 168000,
+        12301 => 168000,
+        12302 => 168000,
+    ];
+@endphp
 @foreach($items as $index => $val)
     @php
         if(!empty($val['percent_discount'])){
@@ -20,6 +34,9 @@
                 </div>
                 @if($val['show_price'] == 1)
                     @if(in_array($val['id'], [12147, 12148, 12293, 12294, 12295, 12296, 12297, 12298, 12299, 12300, 12301, 12302]))
+                        @php
+                            $priceOld = $priceOldList[$val['id']] ?? 0;
+                        @endphp
                         <span class="text-info" style="font-size: 15px;font-weight:700">{{ number_format( $val['price'], 0, "" ,"." )}}đ / {{$val->unitProduct->name}}</span>
                         <div class="price-old">
                             @if(!empty($val['percent_discount']))
