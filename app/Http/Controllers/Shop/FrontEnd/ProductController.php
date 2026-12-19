@@ -887,6 +887,9 @@ class ProductController extends ShopFrontEndController
                 if (in_array($userInfo['user_id'], [1984152512])) {
                     $phoneShop = $phone . ' - ' . $email;
                 }
+                if (in_array($userInfo['user_id'], [1984153539])) {
+                    $phoneShop = '0855.653.399 / 0906.359.590';
+                }
             }
             return [
                 'userInfo' => $userInfo,

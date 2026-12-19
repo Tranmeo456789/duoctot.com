@@ -66,14 +66,17 @@
                         <p class="truncate3">{{$val['name']}}</p>
                     </div>
                     @if($val['show_price'] == 1)
-                    <!-- <span class="text-info" style="font-size: 15px;font-weight:700">{{ number_format( $val['price'], 0, "" ,"." )}}đ / {{$val->unitProduct->name}}</span>
-                    <div class="price-old">
-                        @if(!empty($val['percent_discount']))
-                        {{ number_format( $priceOld, 0, "" ,"." )}}đ
-                        @endif
-                    </div> -->
-                    <span class="text-info">Liên hệ</span>
-                    <div class="price-old"></div>
+                    @if(in_array($val['id'], [12147, 12148, 12293, 12294, 12295, 12296, 12297, 12298, 12299, 12300, 12301, 12302]))
+                        <span class="text-info" style="font-size: 15px;font-weight:700">{{ number_format( $val['price'], 0, "" ,"." )}}đ / {{$val->unitProduct->name}}</span>
+                        <div class="price-old">
+                            @if(!empty($val['percent_discount']))
+                            {{ number_format( $priceOld, 0, "" ,"." )}}đ
+                            @endif
+                        </div>
+                    @else
+                        <span class="text-info">Liên hệ</span>
+                        <div class="price-old"></div>
+                    @endif
                     @elseif($val['prescription_drug'] == 1)
                     <span class="text-info">Thuốc kê đơn</span>
                     <div class="price-old"></div>
