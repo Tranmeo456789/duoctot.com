@@ -548,8 +548,8 @@ class ProductModel extends BackEndModel
             }
             // Ưu tiên sản phẩm của user đặc biệt
             $query->orderByRaw(
-                'CASE WHEN user_id = ? THEN 0 ELSE 1 END',
-                [1984152952]
+                'CASE WHEN user_id IN (?, ?) THEN 0 ELSE 1 END',
+                [1984152952, 1984153539]
             );
             // Tìm kiếm FULLTEXT + LIKE
             if (!empty($params['keyword'])) {
@@ -626,8 +626,8 @@ class ProductModel extends BackEndModel
             }
             // Ưu tiên sản phẩm của user đặc biệt
             $query->orderByRaw(
-                'CASE WHEN user_id = ? THEN 0 ELSE 1 END',
-                [1984152952]
+                'CASE WHEN user_id IN (?, ?) THEN 0 ELSE 1 END',
+                [1984152952, 1984153539]
             );
             // Tìm kiếm FULLTEXT + LIKE
             if (!empty($params['keyword'])) {
