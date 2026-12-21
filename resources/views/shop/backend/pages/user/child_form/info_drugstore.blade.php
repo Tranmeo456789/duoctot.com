@@ -22,7 +22,7 @@
     $formInputWidth['widthInput']  =  'col-12';
     $inputHiddenID    = Form::hidden('user_id', $item['user_id']??null);
     $inputHiddenTask    = Form::hidden('task', 'update-item');
-
+    $inputFileDel = isset($item['user_id']) ? Form::hidden('file-del') : '';
     $linkGetListDistrict = route('district.getListByParentID',['parentID' => 'value_new']);
     $linkGetListWard = route('ward.getListByParentID',['parentID' => 'value_new']);
     $itemsAddRule = config("myconfig.template.add_rule");
@@ -142,7 +142,7 @@
                 'widthInput' => 'col-11',
             ]];
     $elementInputHidden = [[
-        'element' => $inputHiddenID . $inputHiddenTask .Form::submit('Cập nhật', ['class'=>'btn btn-primary']),
+        'element' => $inputHiddenID . $inputFileDel.$inputHiddenTask .Form::submit('Cập nhật', ['class'=>'btn btn-primary']),
         'type'    => "btn-submit-center"
         ]];
     $title = 'Cập nhật thông tin';
@@ -153,6 +153,7 @@
     'url'            => route("$controllerName.save"),
     'accept-charset' => 'UTF-8',
     'class'          => 'form-horizontal form-label-left',
+    'enctype'        => 'multipart/form-data',
     'id'             => 'main-form' ])  }}
     <div class="row">
         {!! FormTemplate::show($elements,$formInputWidth)  !!}

@@ -109,7 +109,6 @@ class PostController extends ApiController
             // 7. Không cho API tự quyết định các trường hệ thống
             unset(
                 $params['id'],
-                $params['status_post'],
                 $params['approver_by'],
                 $params['admin_approves'],
                 $params['created_at'],

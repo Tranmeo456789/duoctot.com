@@ -570,7 +570,8 @@ class ProductModel extends BackEndModel
                                 "MATCH(keyword_search) AGAINST(? IN BOOLEAN MODE)",
                                 [$searchString]
                             )
-                            ->orWhere('name', 'LIKE', '%' . $keyword . '%');
+                            ->orWhere('name', 'LIKE', '%' . $keyword . '%')
+                            ->orWhere('keyword_search', 'LIKE', '%' . $keyword . '%');
                         });
                         // Ưu tiên tên chứa nguyên cụm từ khóa
                         $query->orderByRaw(
@@ -648,7 +649,8 @@ class ProductModel extends BackEndModel
                                 "MATCH(keyword_search) AGAINST(? IN BOOLEAN MODE)",
                                 [$searchString]
                             )
-                            ->orWhere('name', 'LIKE', '%' . $keyword . '%');
+                            ->orWhere('name', 'LIKE', '%' . $keyword . '%')
+                            ->orWhere('keyword_search', 'LIKE', '%' . $keyword . '%');
                         });
                         // Ưu tiên tên chứa nguyên cụm từ khóa
                         $query->orderByRaw(
