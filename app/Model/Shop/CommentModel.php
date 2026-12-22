@@ -24,7 +24,13 @@ class CommentModel extends BackEndModel
                             ->paginate($params['pagination']['totalItemsPerPage']);
         }
         if($options['task'] == "list-items-frontend") {
-            $query = $this::select('id','user_id','product_id','shop_id','post_id','fullname','phone','email','parent_id','content','rating','albumImage','albumImageHash','created_by', 'created_at', 'updated_at');
+            //$query = $this::select('id','user_id','product_id','shop_id','post_id','fullname','phone','email','parent_id','content','rating','albumImage','albumImageHash','created_by', 'created_at', 'updated_at');
+            $query = $this::select('comment.id','comment.user_id','comment.product_id',
+            'comment.shop_id','comment.post_id','comment.fullname','comment.phone',
+            'comment.email','comment.parent_id','user.is_admin','user.slug','comment.content',
+            'comment.rating','comment.albumImage','comment.albumImageHash','comment.created_by',
+            'comment.created_at','comment.updated_at')
+            ->from('comment')->leftJoin('user', 'comment.user_id', '=', 'user.user_id');
             if (isset($params['product_id'])) {
                 $query->where('product_id', $params['product_id']);
             }

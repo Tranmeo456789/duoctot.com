@@ -12,6 +12,13 @@ $firstLetter = mb_substr($lastWord, 0, 1);
 $firstLetter = 'T';
 }
 $albumImageCurrentRating=!empty($val['albumImageHash']) ? explode('|', $val['albumImageHash']) : [];
+if ((int)$val['user_id'] > 1) {
+    if ((int)$val['is_admin'] === 2) {
+        $val->linkShop = route('fe.product.detailDoiNguChuyenMon', $val['slug']);
+    } else {
+        $val->linkShop = route('fe.product.drugstore', $val['slug']);
+    }
+}
 @endphp
 @if($val['parent_id']==0)
 <li>
@@ -19,7 +26,11 @@ $albumImageCurrentRating=!empty($val['albumImageHash']) ? explode('|', $val['alb
         @for ($i = 0; $i < $val['level']; $i++) <div style="width:30px;"></div>@endfor
         <div>
             <div class="commentq position-relative">
-                <span class="name">{{ $fullname }}</span>
+                @if ((int)$val['user_id'] > 1)
+                    <a href="{{ $val->linkShop }}" class="name text-info">{{ $fullname }}</a>
+                @else
+                    <span class="name">{{ $fullname }}</span>
+                @endif
                 <span class="text-muted">{{ $timeComment }}</span>
                 @if($val['rating']>0)
                 <div class="d-flex mb-1">
@@ -50,7 +61,11 @@ $albumImageCurrentRating=!empty($val['albumImageHash']) ? explode('|', $val['alb
         <div>
             <div class="commentq position-relative">
                 <div class="comment_reply-branch__NKquM"></div>
-                <span class="name">{{ $fullname }}</span>
+                @if ((int)$val['user_id'] > 1)
+                    <a href="{{ $val->linkShop }}" class="name text-info">{{ $fullname }}</a>
+                @else
+                    <span class="name">{{ $fullname }}</span>
+                @endif
                 <span class="text-muted">{{ $timeComment }}</span>
                 <p>{{ $content }}</p>
                 <div class="roud-img text-light rounded-circle text-uppercase">{{$firstLetter}}</div>
