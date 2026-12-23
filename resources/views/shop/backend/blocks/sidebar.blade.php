@@ -102,6 +102,12 @@
                                 <p>Danh sách bài viết</p>
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a href="{{route('activeIngredient')}}" class="nav-link">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Danh sách Hoạt chất</p>
+                            </a>
+                        </li>
                     </ul>
                 </li>
             @endif

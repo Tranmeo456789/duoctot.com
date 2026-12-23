@@ -38,7 +38,7 @@ Route::group(['prefix' => $prefixShopBackEnd, 'namespace' => 'Shop\BackEnd', 'mi
     
     Route::post('/admin/seo-score/analyze', 'SeoScoreController@analyze')->name('admin.seo-score.analyze');
     Route::post('/admin/article-seo-score/analyze', 'SeoScoreController@analyzeArticle')->name('admin.article-seo-score.analyze');
-
+    Route::post('/active-ingredient-seo-score/analyze', 'SeoScoreController@analyzeActiveIngredient')->name('admin.active-ingredient-seo-score.analyze');
     Route::group(['middleware' => ['permission.shop']], function () {
 
         Route::get('/danh-sach-san-pham', 'ProductController@index')->name('product');
@@ -126,6 +126,13 @@ Route::group(['prefix' => $prefixShopBackEnd, 'namespace' => 'Shop\BackEnd', 'mi
         Route::post('/luu-tin-tuc', 'PostController@save')->name('post.save');
         Route::get('/xoa-tin-tuc/{id}', 'PostController@delete')->name('post.delete');
         Route::get('/thay-doi-trang-thai-bai-viet/{id}/{status}', 'PostController@changeStatusPost')->name('admin.post.change.status');
+
+        Route::get('/danh-sach-duoc-chat', 'ActiveIngredientController@index')->name('activeIngredient');
+        Route::get('/them-duoc-chat', 'ActiveIngredientController@form')->name('activeIngredient.add');
+        Route::get('/sua-duoc-chat/{id}', 'ActiveIngredientController@form')->name('activeIngredient.edit');
+        Route::post('/luu-duoc-chat', 'ActiveIngredientController@save')->name('activeIngredient.save');
+        Route::get('/xoa-duoc-chat/{id}', 'ActiveIngredientController@delete')->name('activeIngredient.delete');
+        Route::get('/thay-doi-trang-thai-duoc-chat/{id}/{status}', 'ActiveIngredientController@changeStatusPost')->name('admin.activeIngredient.change.status');
 
         Route::get('/danh-sach-phan-hoi-khach-hang', 'CustomerFeedBackController@index')->name('customerFeedback');
         Route::get('/them-phan-hoi-khach-hang', 'CustomerFeedBackController@form')->name('customerFeedback.add');

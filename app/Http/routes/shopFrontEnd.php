@@ -39,12 +39,14 @@ Route::group(['prefix' => $prefixShopFrontend,'namespace' => 'Shop\FrontEnd'], f
     Route::get('/cat-lieu-thuoc-tay','PostController@lieuThuocTay')->name('fe.lieuThuocTay');
     Route::get('/phan-hoi-tu-benh-nhan-duoc-sy-bac-sy','PostController@feedBackCustomer')->name('fe.feedBackCustomer');
     Route::get('/Bruchure','PostController@Bruchure')->name('fe.Bruchure');
-
     Route::get('/tin-tuc-web-view','PostController@indexWebView')->name('fe.post.indexWebView');
     Route::get('/danh-muc-tin-tuc/{slug}','PostController@listPostOfCat')->name('fe.post.listPostOfCat');
     Route::get('/tin-tuc/{slug}.html','PostController@detail')->name('fe.post.detail');
     Route::get('/tin-tuc/webview/{slug}.html','PostController@detail_webview')->name('fe.post.detail.webview');
     Route::post('/them-comment-post','PostController@addCommentPost')->name('fe.post.addCommentPost');
+
+    Route::get('/hoat-chat','ActiveIngredientController@index')->name('fe.activeIngredient');
+    Route::get('/hoat-chat/{slug}.html','ActiveIngredientController@detail')->name('fe.activeIngredient.detail');
     
     Route::post('/hoan-tat-dat-hang','OrderController@completed')->name('fe.order.completed');
     Route::get('/dat-hang/thanh-cong/{code}','OrderController@success')->name('fe.order.success');
