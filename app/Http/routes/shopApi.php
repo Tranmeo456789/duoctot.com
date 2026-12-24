@@ -103,6 +103,15 @@ Route::group(['prefix' => $prefixShopApi,'namespace' => 'Shop\Api','middleware' 
         Route::post('savePost', ['uses' => $controller . 'savePost']);
         Route::post('updatePost', ['uses' => $controller . 'updatePost']);
     });
+    $prefix = 'active-ingredient';
+    Route::group(['prefix' => $prefix], function () {
+        $controller = 'ActiveIngredientController@';
+        Route::get('getListActiveIngredient', ['uses' => $controller . 'getListActiveIngredient']);
+        Route::get('detailActiveIngredient', ['uses' => $controller . 'detailActiveIngredient']);
+        Route::get('getListBannerPageHome', ['uses' => $controller . 'getListBannerPageHome']);
+        Route::post('saveActiveIngredient', ['uses' => $controller . 'saveActiveIngredient']);
+        Route::post('updateActiveIngredient', ['uses' => $controller . 'updateActiveIngredient']);
+    });
     $prefix         = 'message';
     $controllerName = 'message';
     Route::group(['prefix' => $prefix], function () use($controllerName) {
