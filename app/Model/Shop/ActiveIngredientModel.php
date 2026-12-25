@@ -124,7 +124,7 @@ class ActiveIngredientModel extends BackEndModel
     {
         $result = null;
         if ($options['task'] == 'get-item') {
-            $query = self::select('id','title','meta_keywords','description','content','slug','image','cat_post_id','created_at', 'updated_at','alt_image','title_image','approver_by','status_post','title_short','score_seo');
+            $query = self::select('id','title','meta_keywords','description','content','slug','image','cat_post_id','created_at', 'updated_at','alt_image','title_image','approver_by','status_post','title_short','score_seo','product_relate');
             if(isset($params['slug'])){
                 $query->where('slug', $params['slug']);
             }else{
@@ -133,7 +133,7 @@ class ActiveIngredientModel extends BackEndModel
              $result=$query ->first();
         }
         if ($options['task'] == 'frontend-get-item') {
-            $query = self::select('id','title','meta_keywords','description','content','slug','image','cat_post_id','created_at', 'updated_at','alt_image','title_image','approver_by','status_post','score_seo')
+            $query = self::select('id','title','meta_keywords','description','content','slug','image','cat_post_id','created_at', 'updated_at','alt_image','title_image','approver_by','status_post','score_seo','product_relate')
             ->where('status_post', 'da_duyet');
             if(isset($params['id'])){
                 $query->where('id', $params['id']);

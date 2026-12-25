@@ -12,13 +12,12 @@ namespace App\Services;
  * - Slug/URL                           8đ
  * - Thẻ H1                             6đ
  * - Thẻ H2 đầu tiên                    6đ
- * - Phân bổ H2/H3 còn lại               3đ
- * - Độ dài nội dung                   11đ
- * - Mật độ từ khóa                    10đ
- * - Internal link                     10đ
- * - Mở bài                              7đ
- * - Câu hỏi thường gặp                 11đ
- * - Kết bài                              8đ
+ * - Phân bổ H2/H3 còn lại               4đ
+ * - Độ dài nội dung                   13đ
+ * - Mật độ từ khóa                    11đ
+ * - Internal link                     11đ
+ * - Mở bài                              8đ
+ * - Câu hỏi thường gặp                 13đ
  *
  * Không chấm điểm ảnh đại diện hoặc hình ảnh.
  * Tách biệt hoàn toàn với ArticleSeoScoreAnalyzer.
@@ -37,19 +36,18 @@ class ActiveIngredientSeoScoreAnalyzer
     protected $score = 0;
 
     protected static $maxScores = array(
-        'title'                => 10,
-        'meta_description'     => 10,
-        'slug'                 => 8,
-        'h1'                   => 6,
-        'h2_first'              => 6,
-        'heading_distribution' => 3,
-        'content_length'       => 11,
-        'keyword_density'      => 10,
-        'internal_links'       => 10,
-        'opening_paragraph'    => 7,
-        'faq'                  => 11,
-        'closing_paragraph'    => 8,
-    );
+    'title'                => 10,
+    'meta_description'     => 10,
+    'slug'                 => 8,
+    'h1'                   => 6,
+    'h2_first'             => 6,
+    'heading_distribution'=> 4,
+    'content_length'       => 13,
+    'keyword_density'      => 11,
+    'internal_links'       => 11,
+    'opening_paragraph'    => 8,
+    'faq'                  => 13,
+);
 
     public function __construct(
         $keyword,
@@ -84,7 +82,6 @@ class ActiveIngredientSeoScoreAnalyzer
         $this->checkInternalLinks();
         $this->checkOpeningParagraph();
         $this->checkFaq();
-        $this->checkClosingParagraph();
 
         return array(
             'score'     => $this->score,
@@ -444,7 +441,7 @@ class ActiveIngredientSeoScoreAnalyzer
     }
 
     /**
-     * 4. Kiểm tra cấu trúc Heading: 15 điểm.
+     * 4. Kiểm tra cấu trúc Heading: 16 điểm.
      */
     protected function checkHeadingStructure()
     {
@@ -517,7 +514,7 @@ class ActiveIngredientSeoScoreAnalyzer
             );
         }
 
-        // Phân bổ H2/H3: 3 điểm
+        // Phân bổ H2/H3: 4 điểm
         $totalOtherHeadings = count($h2s)
             + count($h3s)
             - (count($h2s) > 0 ? 1 : 0);
@@ -528,7 +525,7 @@ class ActiveIngredientSeoScoreAnalyzer
                 'Phân bổ H2/H3',
                 'good',
                 "Có {$totalOtherHeadings} tiêu đề mục khác, nội dung được chia bố cục rõ ràng.",
-                3
+                4
             );
         } elseif ($totalOtherHeadings >= 1) {
             $this->addCheck(
@@ -550,30 +547,31 @@ class ActiveIngredientSeoScoreAnalyzer
     }
 
     /**
-     * 5. Độ dài nội dung: 11 điểm.
-     */
+ * 5. Độ dài nội dung: 13 điểm.
+ * Khuyến nghị: 1.500-4.000 từ.
+ */
     protected function checkContentLength()
     {
         $text = $this->stripHtml($this->contentHtml);
         $words = $this->wordCount($text);
 
-        if ($words >= 1500 && $words <= 2500) {
+        if ($words >= 1500 && $words <= 4000) {
             $this->addCheck(
                 'content_length',
                 'Độ dài nội dung',
                 'good',
-                "Nội dung có {$words} từ, nằm trong khoảng 1.500-2.500 từ.",
-                11
+                "Nội dung có {$words} từ, nằm trong khoảng 1.500-4.000 từ.",
+                13
             );
         } elseif (
             ($words >= 1000 && $words < 1500)
-            || ($words > 2500 && $words <= 3000)
+            || ($words > 4000 && $words <= 4500)
         ) {
             $this->addCheck(
                 'content_length',
                 'Độ dài nội dung',
                 'warning',
-                "Nội dung có {$words} từ, gần đạt khoảng khuyến nghị 1.500-2.500 từ.",
+                "Nội dung có {$words} từ, gần đạt khoảng khuyến nghị 1.500-4.000 từ.",
                 7
             );
         } else {
@@ -581,15 +579,15 @@ class ActiveIngredientSeoScoreAnalyzer
                 'content_length',
                 'Độ dài nội dung',
                 'bad',
-                "Nội dung có {$words} từ, nên viết trong khoảng 1.500-2.500 từ.",
+                "Nội dung có {$words} từ, nên viết trong khoảng 1.500-4.000 từ.",
                 $words > 0 ? 3 : 0
             );
         }
     }
 
     /**
-     * 6. Mật độ từ khóa: 10 điểm.
-     */
+ * 6. Mật độ từ khóa: 11 điểm.
+ */
     protected function checkKeywordDensity()
     {
         if ($this->keyword === '') {
@@ -637,7 +635,7 @@ class ActiveIngredientSeoScoreAnalyzer
                 'Mật độ từ khóa',
                 'good',
                 "Từ khóa xuất hiện {$occurrences} lần, mật độ {$densityRounded}% (đạt 1-2%).",
-                10
+                11
             );
         } elseif ($density > 0 && $density < 1) {
             $this->addCheck(
@@ -667,7 +665,7 @@ class ActiveIngredientSeoScoreAnalyzer
     }
 
     /**
-     * 7. Kiểm tra liên kết: 10 điểm.
+     * 7. Kiểm tra liên kết: 11 điểm.
      * Chấp nhận cả liên kết nội bộ và liên kết bên ngoài.
      */
     protected function checkInternalLinks()
@@ -714,7 +712,7 @@ class ActiveIngredientSeoScoreAnalyzer
                 'Liên kết',
                 'good',
                 "Có {$count} liên kết hợp lệ trong nội dung, đạt yêu cầu ít nhất 3 liên kết.",
-                10
+                11
             );
         } elseif ($count > 0) {
             $this->addCheck(
@@ -762,7 +760,7 @@ class ActiveIngredientSeoScoreAnalyzer
     }
 
     /**
-     * 8. Mở bài: 7 điểm.
+     * 8. Mở bài: 8 điểm.
      */
     protected function checkOpeningParagraph()
     {
@@ -785,7 +783,7 @@ class ActiveIngredientSeoScoreAnalyzer
                 'Mở bài',
                 'good',
                 'Đoạn mở bài có chứa từ khóa chính.',
-                7
+                8
             );
         } else {
             $this->addCheck(
@@ -799,7 +797,7 @@ class ActiveIngredientSeoScoreAnalyzer
     }
 
     /**
-     * 9. FAQ: 11 điểm.
+     * 9. FAQ: 13 điểm.
      */
     protected function checkFaq()
     {
@@ -824,7 +822,7 @@ class ActiveIngredientSeoScoreAnalyzer
                 'Câu hỏi thường gặp',
                 'good',
                 'Đã có mục "Câu hỏi thường gặp" trong nội dung.',
-                11
+                13
             );
         } else {
             $this->addCheck(
@@ -837,42 +835,4 @@ class ActiveIngredientSeoScoreAnalyzer
         }
     }
 
-    /**
-     * 10. Kết bài: 8 điểm.
-     */
-    protected function checkClosingParagraph()
-    {
-        $closingHtml = $this->getContentFromHeading('ket luan');
-
-        if ($closingHtml === null) {
-            $this->addCheck(
-                'closing_paragraph',
-                'Kết luận',
-                'bad',
-                'Chưa tìm thấy mục "Kết luận" (thẻ H2) trong nội dung.',
-                0
-            );
-            return;
-        }
-
-        $closingText = $this->stripHtml($closingHtml);
-
-        if ($this->containsKeyword($closingText)) {
-            $this->addCheck(
-                'closing_paragraph',
-                'Kết luận',
-                'good',
-                'Đoạn kết luận có chứa từ khóa chính.',
-                8
-            );
-        } else {
-            $this->addCheck(
-                'closing_paragraph',
-                'Kết luận',
-                'warning',
-                'Đoạn kết luận chưa chứa từ khóa chính.',
-                4
-            );
-        }
-    }
 }

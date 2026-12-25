@@ -109,7 +109,8 @@ class ActiveIngredientController extends ApiController
                 'meta_keywords',
                 'description',
                 'content',
-                'slug'
+                'slug',
+                'product_relate'
             );
             $params = array();
             foreach ($allowedFields as $field) {
@@ -244,7 +245,8 @@ class ActiveIngredientController extends ApiController
                 'meta_keywords',
                 'description',
                 'content',
-                'slug'
+                'slug',
+                'product_relate'
             );
             $params = array();
             foreach ($allowedFields as $field) {
@@ -252,6 +254,25 @@ class ActiveIngredientController extends ApiController
                     $params[$field] = $request->input($field);
                 }
             }
+            // Kiểm tra định dạng product_relate
+            if (isset($params['product_relate'])) {
+                $productRelate = trim($params['product_relate']);
+
+                if (
+                    $productRelate !== '' &&
+                    !preg_match('/^\d+(\|\d+)*$/', $productRelate)
+                ) {
+                    return response()->json(array(
+                        'success' => false,
+                        'message' => 'product_relate không đúng định dạng'
+                    ), 400);
+                }
+
+                $params['product_relate'] = $productRelate === ''
+                    ? null
+                    : $productRelate;
+            }
+
             // 4. Xác định tiêu đề
             $title = isset($params['title'])
                 ? $params['title']

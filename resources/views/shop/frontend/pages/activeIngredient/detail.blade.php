@@ -160,7 +160,7 @@ $timePost = MyFunction::formatDateLongTime($item['created_at']);
                 <a href="{{route('home')}}">Trang chủ</a>
             </li>
             <li>
-                <a href="{{route('fe.post')}}">Tin tức</a>
+                <a href="{{route('fe.post')}}">Hoạt chất</a>
             </li>
             <li>
                 <a href="{{route('fe.post.listPostOfCat',$item->catPost->name_url)}}">{{$item->catPost->name}}</a>
@@ -228,9 +228,6 @@ $timePost = MyFunction::formatDateLongTime($item['created_at']);
                 @endif
                 <h1 class="title-name" style="color:#05afe3;font-weight:700">{{$item['title']}}</h1>
                 <p class="mb-3">{{$timePost}}</p>
-                <div style="text-align:center" class="mb-3">
-                    <img src="{{$imageThumb??''}}" alt="{{$item['alt_image']??'duoctot'}}" title="{{$item['title_image']??'duoctot'}}" style="max-height: 400px">
-                </div>
             </div>
             <div class="content-post pb-4" id="toc-content-post">
                 {!! \App\Helpers\ShortcodeHelper::parse($item['content']) !!}
@@ -274,42 +271,15 @@ $timePost = MyFunction::formatDateLongTime($item['created_at']);
             @endif
         </div>
     </div>
+    @if(!empty($listProductRelate))
+    @include("$moduleName.templates.box_title_product",['title' => 'Các sản phẩm có chứa hoạt chất','img'=>'mat.png'])
+    <div class="mb-2">
+        @include("$moduleName.pages.activeIngredient.child_activeIngredient.list_product", ['items' => $listProductRelate])
+    </div>
+    @endif
     <div class="comment-post content-rating-post mb-3">
         @include("$moduleName.pages.post.child_detail.comment_rating_post")
     </div>
-    @if(!empty($listItemRelate))
-    @include("$moduleName.templates.box_title_product",['title' => 'Tin liên quan','img'=>'mat.png'])
-    <div class="mb-2">
-        <div class="row">
-            @foreach($listItemRelate as $val)
-            <div class="col-xl-6 col-lg-12 newsh py-2">
-                <div class="news-content-left">
-                    <ul class="list-unstyled">
-                        <li class="d-flex">
-                            <a href="{{route('fe.post.detail',$val['slug'])}}" class="wp-thumb-item d-block">
-                                <img src="{{asset('public'.$val['image'])}}" alt="">
-                            </a>
-                            <div class="nctright pl-2">
-                                <div class="news-known d-flex mb-1">
-                                    <p class="text-primary">{{$val->catPost->name??''}}</p>
-                                </div>
-                                <a class="title-new-left mb-1" href="{{route('fe.post.detail',$val['slug'])}}">
-                                    <p class="truncate2 pb-0">{{$val['title']}}</p>
-                                </a>
-                                <div class="icon-oclock d-flex align-items-center">
-                                    <img src="{{asset('images/shop/oclock.png')}}" alt="">
-                                    <div class="ml-2">{{MyFunction::formatDateFrontend($val['created_at'])}}</div>
-                                </div>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-    @endif
-</div>
 <div class="local">
     @include("$moduleName.templates.local_drugstore")
 </div>

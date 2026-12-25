@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Model\Shop\CatalogModel;
 use App\Model\Shop\UsersModel;
 use App\Model\Shop\CommentModel;
+use App\Model\Shop\ProductModel;
 use App\Http\Controllers\Shop\FrontEnd\ShopFrontEndController;
 use App\Model\Shop\ActiveIngredientModel as MainModel;
 use App\Model\Shop\CustomerFeedBackModel;
@@ -18,9 +19,9 @@ class ActiveIngredientController extends ShopFrontEndController
 {
     public function __construct()
     {
-        $this->controllerName     = 'post';
+        $this->controllerName     = 'activeIngredient';
         $this->pathViewController = "$this->moduleName.pages.$this->controllerName.";
-        $this->pageTitle          = 'Tin tức';
+        $this->pageTitle          = 'Hoạt chất';
         $this->model = new MainModel();
         parent::__construct();
     }
@@ -35,47 +36,6 @@ class ActiveIngredientController extends ShopFrontEndController
             }
         }
         return view($this->pathViewController . 'index',[
-            'items' => $items,
-            'itemNews' => $itemNews,
-            'catItems' => $catItems
-        ]);
-    }
-    public function lieuThuocTay(Request $request){
-        $catItems=(new CatalogModel)->getCatLieuThuocTay();
-        $keyCacheCatalogPost = 'duoctot_cache_catalog_post';
-        $dataCacheCatalogPost = Cache::get($keyCacheCatalogPost);
-        if (!empty($dataCacheCatalogPost)) {
-            $items  = $dataCacheCatalogPost['items'];
-            $catItems = $dataCacheCatalogPost['catItems'];
-        } else{
-            $items = $this->model->listItems( null , ['task' => 'frontend-list-items']);
-            foreach($catItems as $key=>$val){
-                $catItems[$key]['post'] = $val->posts()->take(16)->get();
-            }
-            $dataCacheCatalogPost = [
-              'items'  => $items,
-              'catItems'     => $catItems,
-            ];
-            Cache::put($keyCacheCatalogPost, $dataCacheCatalogPost, 100000000);
-        }
-        $title="Cắt liều thuốc tây cho dược sĩ";
-        return view($this->pathViewController . 'lieu_thuoc_tay',[
-            'items' => $items,
-            'catItems' => $catItems,
-            'title' => $title,
-        ]);
-    }
-    public function indexWebView(Request $request){
-        $items = $this->model->listItems( null , ['task' => 'frontend-list-items']);
-        $itemNews = $this->model->listItems( ['take'=>5] , ['task' => 'frontend-list-items']);
-        $catItems=(new CatalogModel)->listItems(null, ['task' => 'frontend-list-items']);
-        foreach($catItems as $key=>$val){
-            $catItems[$key]['post'] = $val->posts()->take(4)->get();
-            if(count($catItems[$key]['post']) < 1){
-                unset($catItems[$key]);
-            }
-        }
-        return view($this->pathViewController . 'index_webview',[
             'items' => $items,
             'itemNews' => $itemNews,
             'catItems' => $catItems
@@ -101,26 +61,19 @@ class ActiveIngredientController extends ShopFrontEndController
         if (!$item) {
             return redirect()->route('home');
         }
-        $listItemRelate = $this->model->where('id', '!=', $item['id'])->where('cat_post_id', $item['cat_post_id'])->take(4)->get();
-        // $defaultApproverId = 1984152539;
-        // $approver = null;
-        // $approverId = $defaultApproverId; // mặc định
-        // if (!empty($item) && !empty($item->approver_by)) {
-        //     $temp = (new UsersModel)->getItem(
-        //         ['user_id' => $item->approver_by],
-        //         ['task' => 'get-item']
-        //     );
-        //     if (in_array($temp['user_type_id'] ?? 0, [2, 5])) {
-        //         $approverId = $item->approver_by; // dùng approver của item
-        //         $approver = $temp;
-        //     }
-        // }
-        // if (empty($approver)) {
-        //     $approver = (new UsersModel)->getItem(
-        //         ['user_id' => $approverId],
-        //         ['task' => 'get-item']
-        //     );
-        // }
+        $listProductRelate = [];
+        if (!empty($item['product_relate'])) {
+            $groupId = array_values(array_filter(
+                array_map('intval', explode('|', $item['product_relate']))
+            ));
+            if (!empty($groupId)) {
+                $listProductRelate = (new ProductModel)->listItems([
+                    'group_id' => $groupId
+                ], [
+                    'task' => 'frontend-list-items'
+                ]);
+            }
+        }
         $approver = null;
         if (!empty($item) && !empty($item->approver_by)) {
             $user = (new UsersModel)->getItem(
@@ -153,7 +106,7 @@ class ActiveIngredientController extends ShopFrontEndController
         return view($this->pathViewController . 'detail',
             [
                 'item' => $item,
-                'listItemRelate' => $listItemRelate,            
+                'listProductRelate' => $listProductRelate,            
                 'approver' => $approver,            
                 'imageThumb' => $imageThumb,
                 'ratingPost' => $ratingPost,
