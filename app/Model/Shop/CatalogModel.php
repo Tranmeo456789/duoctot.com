@@ -107,7 +107,6 @@ class CatalogModel extends BackEndModel
         if ($options['task'] == 'get-item') {
             $result = self::select('id','name','name_url','meta_desc','meta_key','parent_id','created_at','updated_at','created_by', 'updated_by')
                             ->where('id', $params['id'])
-                            ->OfCollaboratorCode()
                             ->first();
         }
         if ($options['task'] == 'frontend-get-item') {
