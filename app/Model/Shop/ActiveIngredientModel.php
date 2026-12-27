@@ -85,6 +85,41 @@ class ActiveIngredientModel extends BackEndModel
                 $result =  $query->get();
             }
         }
+        if ($options['task'] == "frontend-list-active-ingredients") {
+            $query = $this::select(
+                'id',
+                'title',
+                'slug',
+                'image',
+                'cat_post_id',
+                'created_at',
+                'updated_at',
+                'alt_image',
+                'title_image',
+                'status_post'
+            )->where('status_post', 'da_duyet');
+            // Tìm kiếm theo tên hoạt chất
+            if (!empty($params['keyword'])) {
+                $keyword = trim($params['keyword']);
+                $query->where('title', 'LIKE', '%' . $keyword . '%');
+            }
+            // Lọc theo chữ cái hoặc số đầu tiên
+            if (!empty($params['letter'])) {
+                $letter = strtoupper($params['letter']);
+                if ($letter >= 'A' && $letter <= 'Z') {
+                    $query->where('title', 'LIKE', $letter . '%');
+                } elseif ($letter >= '0' && $letter <= '9') {
+                    $query->whereRaw("title REGEXP '^[0-9]'");
+                }
+            }
+            // Sắp xếp theo tên hoạt chất
+            $query->orderBy('title', 'asc');
+            if (isset($params['limit'])) {
+                $result = $query->paginate($params['limit']);
+            } else {
+                $result = $query->get();
+            }
+        }
         if ($options['task'] == "frontend-list-items-api") {
             $query = $this::with('catPost')->select('id','title','image','cat_post_id','created_at', 'updated_at','status_post','slug','meta_keywords','description','title_short')
             ->where('status_post','da_duyet');

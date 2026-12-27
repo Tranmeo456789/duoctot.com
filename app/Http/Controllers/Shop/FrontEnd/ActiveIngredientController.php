@@ -25,20 +25,25 @@ class ActiveIngredientController extends ShopFrontEndController
         $this->model = new MainModel();
         parent::__construct();
     }
-    public function index(Request $request){
-        $items = $this->model->listItems( null , ['task' => 'frontend-list-items']);
-        $itemNews = $this->model->listItems( ['take'=>5] , ['task' => 'frontend-list-items']);
-        $catItems=(new CatalogModel)->listItems(null, ['task' => 'frontend-list-items']);
-        foreach($catItems as $key=>$val){
-            $catItems[$key]['post'] = $val->posts()->take(4)->get();
-            if(count($catItems[$key]['post']) < 1){
-                unset($catItems[$key]);
-            }
+    public function index(Request $request)
+    {
+        $keyword = trim($request->input('q', ''));
+        $letter = strtoupper(trim($request->input('letter', '')));
+        // Chỉ chấp nhận A-Z hoặc 0-9
+        if (!preg_match('/^[A-Z0-9]$/', $letter)) {
+            $letter = '';
         }
-        return view($this->pathViewController . 'index',[
+        $items = $this->model->listItems([
+            'keyword' => $keyword,
+            'letter' => $letter,
+            'limit' => 30
+        ], [
+            'task' => 'frontend-list-active-ingredients'
+        ]);
+        return view($this->pathViewController . 'index', [
             'items' => $items,
-            'itemNews' => $itemNews,
-            'catItems' => $catItems
+            'keyword' => $keyword,
+            'letter' => $letter
         ]);
     }
     public function detail(Request $request){
